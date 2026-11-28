@@ -56,8 +56,8 @@ export class Explore {
   selectedAge: AgeGroup = '3-4';
   selectedCategory: CategoryId = 'all';
 
-  constructor(private router: Router) {}
-  
+  constructor(private router: Router) { }
+
   readonly ageGroups: AgeOption[] = [
     {
       value: '3-4',
@@ -221,12 +221,14 @@ export class Explore {
       icon: '🌷',
       color: '#E7B84F',
       artClass: 'art-garden',
-       route: '/activity/color-garden',
+      route: '/activity/color-garden',
       available: true,
     },
     {
       id: 7,
       title: 'Word Detective',
+      route: '/activity/word-detective',
+      available: true,
       description: 'Solve clues and discover new words.',
       categoryId: 'literacy',
       categoryName: 'Letters & Words',
@@ -249,6 +251,8 @@ export class Explore {
       icon: '🗺️',
       color: '#6C8FE6',
       artClass: 'art-trail',
+      route: '/activity/number-trail',
+      available: true,
     },
     {
       id: 9,
@@ -349,16 +353,16 @@ export class Explore {
    * Placeholder until the activity player route is implemented.
    */
   startActivity(activity: LearningActivity): void {
-  console.log('Play Now clicked:', activity.title);
-  console.log('Navigating to:', activity.route);
+    console.log('Play Now clicked:', activity.title);
+    console.log('Navigating to:', activity.route);
 
-  if (!activity.available || !activity.route) {
-    console.warn('Activity is not available yet.');
-    return;
+    if (!activity.available || !activity.route) {
+      console.warn('Activity is not available yet.');
+      return;
+    }
+
+    this.router.navigateByUrl(activity.route).then((success) => {
+      console.log('Navigation successful:', success);
+    });
   }
-
-  this.router.navigateByUrl(activity.route).then((success) => {
-    console.log('Navigation successful:', success);
-  });
-}
 }

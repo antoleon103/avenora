@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { NumberTrail } from './features/number-trail/number-trail';
 
 export const routes: Routes = [
   {
@@ -62,11 +63,23 @@ export const routes: Routes = [
     ),
 },
 {
-  path: 'activity/color-garden',
+  path: 'activity/word-detective',
+  title: 'Word Detective | Avenora',
   loadComponent: () =>
-    import('./features/color-garden/color-garden')
-      .then(m => m.ColorGarden)
+    import('./features/word-detective/word-detective').then(
+      (m) => m.WordDetective,
+    ),
 },
+
+{
+  path: 'activity/number-trail',
+  title: 'Number Trail | Avenora',
+  loadComponent: () =>
+    import('./features/number-trail/number-trail').then(
+      (m) => m.NumberTrail,
+    ),
+},
+
   {
     path: '**',
     redirectTo: '',

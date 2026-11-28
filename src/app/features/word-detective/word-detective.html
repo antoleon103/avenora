@@ -1,0 +1,296 @@
+
+<div class="word-detective">
+
+  <!-- Ambient background -->
+  <div class="background">
+    <div class="floating-cloud cloud-one"></div>
+    <div class="floating-cloud cloud-two"></div>
+    <div class="floating-star star-one">✦</div>
+    <div class="floating-star star-two">✧</div>
+    <div class="floating-star star-three">✦</div>
+    <div class="floating-orb orb-one"></div>
+    <div class="floating-orb orb-two"></div>
+  </div>
+
+  <!-- INTRO SCREEN -->
+  @if (gameState === 'intro') {
+    <section class="intro-screen">
+
+      <button
+        class="exit-button intro-exit"
+        (click)="exitGame()"
+        aria-label="Back to activities">
+        ←
+      </button>
+
+      <div class="intro-content">
+
+        <div class="mascot-container">
+          <div class="mascot-glow"></div>
+          <div class="mascot">🕵️</div>
+          <div class="intro-magnifier">🔍</div>
+        </div>
+
+        <div class="intro-text">
+          <span class="eyebrow">AVENORA ADVENTURE</span>
+          <h1>Word Detective</h1>
+          <p>Look closely, listen carefully, and solve the mystery!</p>
+        </div>
+
+        <div class="intro-details">
+          <div class="detail-card">
+            <span class="detail-icon">🔎</span>
+            <span>Discover hidden answers</span>
+          </div>
+
+          <div class="detail-card">
+            <span class="detail-icon">💡</span>
+            <span>Unlock helpful clues</span>
+          </div>
+
+          <div class="detail-card">
+            <span class="detail-icon">⭐</span>
+            <span>Collect discovery stars</span>
+          </div>
+        </div>
+
+        <button class="start-button" (click)="startGame()">
+          <span>Let's Explore!</span>
+          <span class="button-arrow">→</span>
+        </button>
+
+      </div>
+    </section>
+  }
+
+  <!-- GAME SCREEN -->
+  @if (gameState === 'playing') {
+    <section class="game-screen">
+
+      <!-- Game header -->
+      <header class="game-header">
+
+        <button
+          class="exit-button"
+          (click)="exitGame()"
+          aria-label="Exit adventure">
+          ←
+        </button>
+
+        <div class="progress-container">
+          <div class="progress-info">
+            <span>Mystery {{ currentRound + 1 }} / {{ totalRounds }}</span>
+            <span class="stars">⭐ {{ stars }}</span>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill" [style.width.%]="progress"></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Mystery title -->
+      <div class="mystery-title">
+        <span class="mystery-label">MYSTERY {{ currentRound + 1 }}</span>
+        <h1>{{ currentMystery?.title }}</h1>
+      </div>
+
+      <!-- Detective + clue area -->
+      <div class="detective-area">
+
+        <div class="detective-character">
+          <div class="detective-glow"></div>
+          <div class="detective-mascot">🕵️</div>
+          <div class="magnifier">🔍</div>
+        </div>
+
+        <div class="clue-card">
+
+          <div class="clue-label">
+            <span>🔎</span>
+            <span>YOUR CLUES</span>
+          </div>
+
+          <div class="clue-list">
+            @for (clue of visibleClues; track $index) {
+              <div class="clue-text" [style.animation-delay.ms]="$index * 120">
+                <span class="clue-number">Clue {{ $index + 1 }}</span>
+                <p>{{ clue }}</p>
+              </div>
+            }
+          </div>
+
+          @if (cluesRevealed > 1) {
+            <div class="hint-message">
+              💡 You're getting closer! Keep thinking!
+            </div>
+          }
+
+        </div>
+      </div>
+
+      <!-- Answer section -->
+      <div class="answer-section">
+        <h2>What could it be?</h2>
+        <p class="answer-subtitle">Look at the clues and tap the matching picture!</p>
+
+        <div class="answer-grid" [class]="'choices-' + choiceCount">
+
+          @for (option of currentOptions; track option.id) {
+            <button
+              class="answer-card"
+              [class.selected]="selectedAnswer === option.id"
+              [class.correct]="selectedAnswer === option.id && answerStatus === 'correct'"
+              [class.incorrect]="selectedAnswer === option.id && answerStatus === 'incorrect'"
+              [disabled]="answerStatus === 'correct'"
+              (click)="selectAnswer(option)"
+            >
+              <span class="answer-emoji">{{ option.emoji }}</span>
+              <span class="answer-word">{{ option.word }}</span>
+            </button>
+          }
+
+        </div>
+      </div>
+
+      <!-- Incorrect feedback -->
+      @if (answerStatus === 'incorrect') {
+        <div class="feedback incorrect-feedback">
+          <span>🤔 Not quite! Let's try again!</span>
+        </div>
+      }
+
+      <!-- Correct feedback -->
+      @if (answerStatus === 'correct') {
+        <div class="feedback correct-feedback">
+          <span class="feedback-icon">🎉</span>
+          <span>Amazing! You solved the mystery!</span>
+        </div>
+      }
+
+      <!-- Additional clue button -->
+      @if (hasMoreClues && answerStatus !== 'correct') {
+        <button class="hint-button" (click)="revealHint()">
+          💡 Reveal Another Clue
+        </button>
+      }
+
+      <!-- QUESTION NAVIGATION -->
+      <nav class="question-navigation" aria-label="Mystery navigation">
+
+        <button
+          class="question-nav-button previous-button"
+          (click)="previousRound()"
+          [disabled]="currentRound === 0">
+          <span>←</span>
+          <span>Previous</span>
+        </button>
+
+        <span class="question-nav-indicator">
+          {{ currentRound + 1 }} / {{ totalRounds }}
+        </span>
+
+        <button
+          class="question-nav-button next-question-button"
+          (click)="nextRound()"
+          [disabled]="answerStatus !== 'correct'">
+          <span>{{ isLastRound ? 'Finish' : 'Next' }}</span>
+          <span>→</span>
+        </button>
+
+      </nav>
+
+    </section>
+  }
+
+  <!-- COMPLETION SCREEN -->
+  @if (gameState === 'completed') {
+    <section class="completion-screen">
+
+      <button
+        class="exit-button completion-top-exit"
+        (click)="exitGame()"
+        aria-label="Back to activities">
+        ←
+      </button>
+
+      <div class="completion-content">
+
+        <div class="celebration">🎉⭐🎊</div>
+
+        <div class="eyebrow">AVENORA ADVENTURE COMPLETE</div>
+
+        <h1>Fantastic Detective!</h1>
+        <p>You solved all the mysteries!</p>
+
+        <div class="score-card">
+          <div class="score-item">
+            <span class="score-number">{{ score }}</span>
+            <span class="score-label">Mysteries Solved</span>
+          </div>
+
+          <div class="score-divider"></div>
+
+          <div class="score-item">
+            <span class="score-number">{{ stars }}</span>
+            <span class="score-label">Stars Earned ⭐</span>
+          </div>
+        </div>
+
+        <div class="completion-message">
+          Every mystery solved makes you a little smarter! 🧠
+        </div>
+
+        <button class="start-button" (click)="restartGame()">
+          <span>Play Again!</span>
+          <span class="button-arrow">↻</span>
+        </button>
+
+        <button class="completion-exit" (click)="exitGame()">
+          ← Back to Activities
+        </button>
+
+      </div>
+    </section>
+  }
+
+  <!-- EXIT CONFIRMATION MODAL -->
+  @if (showExitConfirmation) {
+    <div class="exit-modal-overlay" (click)="cancelExit()">
+
+      <div
+        class="exit-modal"
+        (click)="$event.stopPropagation()"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="exit-modal-title">
+
+        <div class="exit-modal-illustration">
+          <span>🕵️</span>
+          <span class="exit-modal-sparkle">✨</span>
+        </div>
+
+        <h2 id="exit-modal-title">Leaving your adventure?</h2>
+
+        <p>
+          Are you sure you want to leave this adventure?
+          Your progress in this game may be lost.
+        </p>
+
+        <div class="exit-modal-actions">
+
+          <button class="stay-button" (click)="cancelExit()">
+            Stay & Play
+          </button>
+
+          <button class="confirm-exit-button" (click)="confirmExit()">
+            Exit Adventure
+          </button>
+
+        </div>
+
+      </div>
+    </div>
+  }
+
+</div>
