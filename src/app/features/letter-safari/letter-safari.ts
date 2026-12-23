@@ -1,6 +1,8 @@
+
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
+import { ActivityProgressService } from '../../core/services/activity-progress';
 
 interface LetterRound {
   target: string;
@@ -56,7 +58,13 @@ export class LetterSafari {
   answered = false;
   finished = false;
 
-  constructor(private router: Router) {}
+  private startedAt = Date.now();
+  private completionSaved = false;
+
+  constructor(
+    private router: Router,
+    private progressService: ActivityProgressService,
+  ) {}
 
   get round(): LetterRound {
     return this.rounds[this.currentRound];
@@ -80,12 +88,62 @@ export class LetterSafari {
   }
 
   nextRound(): void {
+    if (!this.answered || this.finished) {
+      return;
+    }
+
     if (this.currentRound < this.rounds.length - 1) {
       this.currentRound++;
       this.selectedLetter = null;
       this.answered = false;
     } else {
       this.finished = true;
+      this.saveCompletion();
+    }
+  }
+
+  private saveCompletion(): void {
+    if (this.completionSaved) {
+      return;
+    }
+
+    const activeChildId = localStorage.getItem('avenora_active_child');
+
+    if (!activeChildId) {
+      console.warn('No active child selected. Progress was not saved.');
+      return;
+    }
+
+    const childId = Number(activeChildId);
+
+    if (!Number.isFinite(childId)) {
+      console.warn('Invalid active child ID. Progress was not saved.');
+      return;
+    }
+
+    const totalQuestions = this.rounds.length;
+    const incorrectAttempts = totalQuestions - this.score;
+
+    const saved = this.progressService.recordCompletion({
+      childId,
+      activityId: 'letter-safari',
+      activityName: 'Letter Safari',
+      category: 'Literacy',
+      score: Math.round((this.score / totalQuestions) * 100),
+      totalQuestions,
+      correctAnswers: this.score,
+      incorrectAttempts,
+      attempts: totalQuestions,
+      timeSpentSeconds: Math.max(
+        0,
+        Math.round((Date.now() - this.startedAt) / 1000),
+      ),
+    });
+
+    this.completionSaved = saved;
+
+    if (!saved) {
+      console.warn('Unable to save Letter Safari progress.');
     }
   }
 
@@ -95,6 +153,9 @@ export class LetterSafari {
     this.selectedLetter = null;
     this.answered = false;
     this.finished = false;
+
+    this.startedAt = Date.now();
+    this.completionSaved = false;
   }
 
   backToExplore(): void {

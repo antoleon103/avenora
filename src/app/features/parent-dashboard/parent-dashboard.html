@@ -1,0 +1,225 @@
+
+<div class="dashboard-shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a routerLink="/" class="brand">
+            <span class="brand-icon">✦</span>
+            <span>Avenora</span>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+            <a class="nav-item active" routerLink="/parent-dashboard">
+                <span class="nav-icon">⌂</span>
+                Overview
+            </a>
+
+            <a class="nav-item" routerLink="/explore">
+                <span class="nav-icon">✧</span>
+                Explore activities
+            </a>
+
+            <a class="nav-item" routerLink="/child-profiles">
+                <span class="nav-icon">♧</span>
+                Child profiles
+            </a>
+
+            <button class="nav-item" type="button" disabled>
+                <span class="nav-icon">▥</span>
+                Learning progress
+                <span class="coming-soon">Soon</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <span class="help-icon">✦</span>
+                <h3>Little steps, big growth.</h3>
+                <p>Every learning moment matters.</p>
+                <a routerLink="/explore">Explore more →</a>
+            </div>
+
+            <button class="logout-button" type="button" (click)="logout()">
+                <span>↪</span>
+                Sign out
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <span class="breadcrumb">PARENT SPACE / OVERVIEW</span>
+                <h1>Good day, {{ parentName }} <span>✦</span></h1>
+                <p>Here's a little look at your child's learning journey.</p>
+            </div>
+
+            <div class="topbar-profile">
+                <div class="profile-avatar">👩</div>
+                <div>
+                    <strong>{{ parentName }}</strong>
+                    <span>Parent account</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Child welcome card -->
+        <section class="child-banner">
+            <div class="child-banner-content">
+                <span class="section-eyebrow">YOUR LITTLE LEARNER</span>
+
+                @if (child) {
+                    <h2>Welcome back, {{ child.name }}!</h2>
+                    <p>
+                        Ready for another day of exploring, discovering
+                        and learning something new?
+                    </p>
+                } @else {
+                    <h2>Every day is an adventure!</h2>
+                    <p>
+                        Create your child's learning profile and start
+                        exploring wonderful activities together.
+                    </p>
+                }
+
+                <a routerLink="/explore" class="banner-button">
+                    Explore activities <span>→</span>
+                </a>
+            </div>
+
+            <div class="child-art">
+                <div class="art-sun"></div>
+                <div class="art-cloud cloud-one"></div>
+                <div class="art-cloud cloud-two"></div>
+                <div class="art-hill hill-back"></div>
+                <div class="art-hill hill-front"></div>
+                <div class="art-star star-one">✦</div>
+                <div class="art-star star-two">✧</div>
+                <div class="art-book">📖</div>
+            </div>
+        </section>
+
+        <!-- Child profile -->
+        <section class="child-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">LEARNING PROFILE</span>
+                    <h2>Your learner</h2>
+                </div>
+
+                <span class="demo-label">
+                    {{ child ? 'ACTIVE PROFILE' : 'NO PROFILE YET' }}
+                </span>
+            </div>
+
+            @if (child) {
+                <div class="child-card">
+                    <div class="child-avatar">{{ child.avatar }}</div>
+
+                    <div class="child-details">
+                        <h3>{{ child.name }}</h3>
+                        <p>{{ child.age }} years old · Curious Learner</p>
+                    </div>
+
+                    <a
+                        routerLink="/child-profiles"
+                        class="manage-button"
+                    >
+                        Manage profile
+                        <span>→</span>
+                    </a>
+                </div>
+            } @else {
+                <div class="child-card empty-child-card">
+                    <div class="child-avatar">🌱</div>
+
+                    <div class="child-details">
+                        <h3>No child profile added</h3>
+                        <p>Add a profile to begin your child's learning journey.</p>
+                    </div>
+
+                    <a
+                        routerLink="/child-profiles"
+                        class="manage-button"
+                    >
+                        Add a child
+                        <span>→</span>
+                    </a>
+                </div>
+            }
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">A LITTLE PROGRESS</span>
+                    <h2>Learning at a glance</h2>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                @for (stat of stats; track stat.label) {
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-icon" [class]="stat.color">
+                                {{ stat.icon }}
+                            </span>
+                            <span class="stat-decoration">✧</span>
+                        </div>
+
+                        <h3>{{ stat.value }}</h3>
+                        <p class="stat-label">{{ stat.label }}</p>
+                        <span class="stat-detail">{{ stat.detail }}</span>
+                    </article>
+                }
+            </div>
+        </section>
+
+        <!-- Recent activities -->
+        <section class="recent-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">RECENT ADVENTURES</span>
+                    <h2>Latest activities</h2>
+                </div>
+
+                <a routerLink="/explore" class="view-all">
+                    Explore all <span>→</span>
+                </a>
+            </div>
+
+            <div class="activity-list">
+                @for (activity of recentActivities; track activity.title) {
+                    <article class="activity-row">
+                        <div class="activity-icon" [class]="activity.color">
+                            {{ activity.icon }}
+                        </div>
+
+                        <div class="activity-info">
+                            <h3>{{ activity.title }}</h3>
+                            <p>{{ activity.category }}</p>
+                        </div>
+
+                        <span class="activity-date">{{ activity.date }}</span>
+
+                        <span class="activity-status">
+                            <span class="status-dot"></span>
+                            {{ activity.score }}
+                        </span>
+                    </article>
+                }
+            </div>
+        </section>
+
+        <footer class="dashboard-footer">
+            <span>Made with care for little learners. ✦</span>
+            <a routerLink="/">Visit Avenora website</a>
+        </footer>
+
+    </main>
+</div>

@@ -1,3 +1,4 @@
+
 <app-header></app-header>
 
 <main>
@@ -40,31 +41,85 @@
       </div>
     </div>
 
-    <!-- DISCOVERY WORLD -->
+    <!-- STORYBOOK DISCOVERY WORLD -->
     <div class="hero-world reveal" aria-label="A colorful world of learning activities">
       <div class="world-glow"></div>
+      <div class="world-orbit orbit-one"></div>
+      <div class="world-orbit orbit-two"></div>
 
-      <span class="sparkle sparkle-one">✦</span>
-      <span class="sparkle sparkle-two">✧</span>
-      <span class="sparkle sparkle-three">✦</span>
-      <span class="sparkle sparkle-four">✧</span>
+      <!-- Floating letters -->
+      <div class="alphabet-tile tile-a">
+        <span>A</span>
+      </div>
+      <div class="alphabet-tile tile-b">
+        <span>B</span>
+      </div>
+      <div class="alphabet-tile tile-c">
+        <span>3</span>
+      </div>
 
+      <!-- Floating shapes -->
+      <div class="floating-shape shape-star">✦</div>
+      <div class="floating-shape shape-circle"></div>
+      <div class="floating-shape shape-diamond"></div>
+      <div class="floating-shape shape-small-star">✧</div>
+
+      <!-- Storybook landscape -->
       <div class="floating-island">
-        <div class="island-cloud cloud-one"></div>
-        <div class="island-cloud cloud-two"></div>
+        <div class="island-sun"></div>
+
+        <div class="island-cloud cloud-one">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <div class="island-cloud cloud-two">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <div class="storybook-castle">
+          <div class="castle-tower tower-left">
+            <span class="tower-roof"></span>
+            <span class="tower-window"></span>
+          </div>
+
+          <div class="castle-main">
+            <span class="castle-roof"></span>
+            <span class="castle-door"></span>
+            <span class="castle-window window-left"></span>
+            <span class="castle-window window-right"></span>
+          </div>
+
+          <div class="castle-tower tower-right">
+            <span class="tower-roof"></span>
+            <span class="tower-window"></span>
+          </div>
+        </div>
+
+        <div class="storybook-tree tree-left">
+          <span class="tree-crown"></span>
+          <span class="tree-trunk"></span>
+        </div>
+
+        <div class="storybook-tree tree-right">
+          <span class="tree-crown"></span>
+          <span class="tree-trunk"></span>
+        </div>
 
         <div class="island-hill hill-back"></div>
         <div class="island-hill hill-front"></div>
 
-        <div class="island-tree">🌳</div>
-        <div class="island-castle">🏰</div>
-        <div class="island-rainbow">🌈</div>
-        <div class="island-flower flower-one">🌼</div>
-        <div class="island-flower flower-two">🌸</div>
+        <div class="island-flower flower-one">✿</div>
+        <div class="island-flower flower-two">✿</div>
+        <div class="island-flower flower-three">✿</div>
       </div>
 
+      <!-- Learning labels -->
       <div class="floating-note note-story">
-        <span class="note-icon story-note-icon">📚</span>
+        <span class="note-icon story-note-icon">▤</span>
         <span class="note-copy">
           <strong>Story time</strong>
           <small>Imagine & discover</small>
@@ -72,7 +127,7 @@
       </div>
 
       <div class="floating-note note-create">
-        <span class="note-icon create-note-icon">🎨</span>
+        <span class="note-icon create-note-icon">✎</span>
         <span class="note-copy">
           <strong>Creative corner</strong>
           <small>Make something magical</small>
@@ -80,7 +135,7 @@
       </div>
 
       <div class="floating-note note-discover">
-        <span class="note-icon discover-note-icon">🔢</span>
+        <span class="note-icon discover-note-icon">123</span>
         <span class="note-copy">
           <strong>Number explorers</strong>
           <small>Count, play & learn</small>
@@ -107,7 +162,7 @@
 
     <div class="journey-grid">
       <a routerLink="/explore" class="journey-card story-card">
-        <span class="journey-icon">📚</span>
+        <span class="journey-icon">▤</span>
         <span class="journey-label">IMAGINATION</span>
         <h3>Story Garden</h3>
         <p>Meet wonderful characters, listen to stories, and let imagination grow.</p>
@@ -115,7 +170,7 @@
       </a>
 
       <a routerLink="/explore" class="journey-card numbers-card">
-        <span class="journey-icon">🔢</span>
+        <span class="journey-icon">123</span>
         <span class="journey-label">THINKING SKILLS</span>
         <h3>Number Quest</h3>
         <p>Count, match, and solve little puzzles through playful challenges.</p>
@@ -123,7 +178,7 @@
       </a>
 
       <a routerLink="/explore" class="journey-card creativity-card">
-        <span class="journey-icon">🎨</span>
+        <span class="journey-icon">✎</span>
         <span class="journey-label">CREATIVE PLAY</span>
         <h3>Creative Corner</h3>
         <p>Draw, color, and bring bright ideas to life with every creation.</p>
@@ -131,7 +186,7 @@
       </a>
 
       <a routerLink="/explore" class="journey-card world-card">
-        <span class="journey-icon">🌍</span>
+        <span class="journey-icon">◎</span>
         <span class="journey-label">WORLD AROUND US</span>
         <h3>Wonder World</h3>
         <p>Explore nature, animals, places, and the world we share.</p>
@@ -139,7 +194,7 @@
       </a>
 
       <a routerLink="/explore" class="journey-card life-card">
-        <span class="journey-icon">🌱</span>
+        <span class="journey-icon">✿</span>
         <span class="journey-label">GROWING TOGETHER</span>
         <h3>Little Life Skills</h3>
         <p>Practice kindness, confidence, and everyday skills step by step.</p>
@@ -152,9 +207,30 @@
   <section class="parent-section section-shell" id="for-parents">
     <div class="parent-art reveal">
       <div class="parent-art-circle">
-        <div class="parent-art-sun">☀</div>
-        <div class="parent-art-cloud">☁</div>
-        <span class="parent-emoji">👨‍👩‍👧</span>
+        <div class="parent-art-sun"></div>
+        <div class="parent-art-cloud">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <div class="parent-family-art">
+          <div class="family-person person-one">
+            <span class="person-head"></span>
+            <span class="person-body"></span>
+          </div>
+
+          <div class="family-person person-two">
+            <span class="person-head"></span>
+            <span class="person-body"></span>
+          </div>
+
+          <div class="family-person person-three">
+            <span class="person-head"></span>
+            <span class="person-body"></span>
+          </div>
+        </div>
+
         <span class="parent-art-star star-one">✦</span>
         <span class="parent-art-star star-two">✧</span>
 
@@ -176,7 +252,7 @@
 
       <div class="parent-benefits">
         <div class="parent-benefit">
-          <span class="benefit-icon">🌱</span>
+          <span class="benefit-icon">✿</span>
           <div>
             <strong>Skills that grow</strong>
             <small>Build essential skills through play.</small>
@@ -184,7 +260,7 @@
         </div>
 
         <div class="parent-benefit">
-          <span class="benefit-icon">💛</span>
+          <span class="benefit-icon">♡</span>
           <div>
             <strong>Confidence through discovery</strong>
             <small>Celebrate effort and little achievements.</small>
@@ -192,7 +268,7 @@
         </div>
 
         <div class="parent-benefit">
-          <span class="benefit-icon">🛡️</span>
+          <span class="benefit-icon">✓</span>
           <div>
             <strong>Child-friendly by design</strong>
             <small>A welcoming, ad-free learning space.</small>
@@ -209,6 +285,9 @@
   <!-- FINAL CALL TO ACTION -->
   <section class="closing-section section-shell reveal">
     <div class="closing-decoration">✦</div>
+    <div class="closing-decoration decoration-two">✧</div>
+    <div class="closing-decoration decoration-three"></div>
+
     <span class="section-kicker">The adventure begins with curiosity</span>
     <h2>Ready for a little wonder?</h2>
     <p>Let's make learning one of your child's favorite adventures.</p>

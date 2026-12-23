@@ -3,6 +3,7 @@
   display: block;
   min-height: 100vh;
   font-family: inherit;
+  color: #334155;
 }
 
 * {
@@ -11,251 +12,200 @@
 
 .game-page {
   min-height: 100vh;
-  padding: 24px;
+  padding: 24px clamp(14px, 4vw, 48px);
+  overflow: hidden;
   background:
     radial-gradient(circle at 10% 10%, #fff4df 0, transparent 30%),
     linear-gradient(180deg, #f3f8ff, #fffaf0);
-  color: #334155;
-  overflow: hidden;
 }
+
+/* HEADER */
 
 .game-header {
   max-width: 1200px;
-  margin: 0 auto 24px;
+  margin: 0 auto 28px;
   display: flex;
   align-items: center;
   gap: 18px;
 }
 
 .exit-button {
-  width: 48px;
-  height: 48px;
-  border: 0;
-  border-radius: 16px;
+  min-height: 46px;
+  padding: 0 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #edf0f2;
+  border-radius: 15px;
   background: white;
   box-shadow: 0 4px 12px #0000000d;
-  cursor: pointer;
-  font-size: 26px;
   color: #64748b;
-  transition: transform 0.2s;
-}
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
 
-.exit-button:hover {
-  transform: translateX(-3px);
+  span:first-child {
+    font-size: 22px;
+  }
+
+  &:hover {
+    transform: translateX(-3px);
+    box-shadow: 0 6px 16px #00000012;
+  }
 }
 
 .game-title {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
+  h1 {
+    margin: 0;
+    color: #334155;
+    font-size: 24px;
+    font-weight: 850;
+  }
 
-.title-icon {
-  font-size: 36px;
-}
-
-.game-title h1 {
-  font-size: 24px;
-  margin: 0;
-  color: #334155;
-  font-weight: 800;
-}
-
-.game-title p {
-  margin: 3px 0 0;
-  color: #94a3b8;
-  font-size: 13px;
+  p {
+    margin: 4px 0 0;
+    color: #94a3b8;
+    font-size: 13px;
+  }
 }
 
 .level-badge {
   margin-left: auto;
   padding: 11px 18px;
-  background: white;
   border-radius: 30px;
+  background: white;
   color: #88621b;
-  font-weight: 700;
-}
-
-.game-content {
-  max-width: 1100px;
-  margin: auto;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 12px #0000000d;
 }
 
 /* INSTRUCTIONS */
 
-.instruction-card {
+.instruction-section {
+  max-width: 1100px;
+  margin: 0 auto 20px;
+  padding: 20px 26px;
   display: flex;
   align-items: center;
   gap: 18px;
-  padding: 22px 28px;
-  border-radius: 26px;
+  border-radius: 24px;
   background: white;
   box-shadow: 0 8px 30px #64748b0b;
-  margin-bottom: 20px;
 }
 
-.instruction-character {
-  position: relative;
-  width: 84px;
-  height: 84px;
-  background: #fff2d9;
-  border-radius: 24px;
+.instruction-icon {
+  width: 65px;
+  height: 65px;
+  flex-shrink: 0;
   display: grid;
   place-items: center;
-  flex-shrink: 0;
+  border-radius: 20px;
+  background: #fff2d9;
+  font-size: 34px;
 }
 
-.avenora-character {
-  font-size: 55px;
-  animation: characterFloat 3s ease-in-out infinite;
-}
-
-.character-sparkle {
-  position: absolute;
-  top: -8px;
-  right: -5px;
-  animation: sparkle 2s infinite;
-}
-
-.instruction-label {
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 2px;
-  color: #ed82a8;
-}
-
-.instruction-text h2 {
-  margin: 6px 0;
-  font-size: clamp(20px, 3vw, 28px);
+.instruction-section h2 {
+  margin: 0 0 7px;
   color: #38445a;
+  font-size: clamp(19px, 3vw, 25px);
 }
 
-.instruction-text p {
+.instruction-section p {
   margin: 0;
   color: #94a3b8;
-  font-size: 14px;
+  font-size: 13px;
+  line-height: 1.6;
 }
 
-/* COUNTER */
+/* COUNTING PANEL */
 
 .counting-panel {
   max-width: 380px;
-  margin: 0 auto 20px;
+  margin: 0 auto 22px;
   padding: 18px 24px;
+  border-radius: 22px;
   background: white;
-  border-radius: 24px;
-  text-align: center;
   box-shadow: 0 8px 24px #64748b0d;
 }
 
-.counting-label {
+.counting-info {
+  margin-bottom: 12px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
+  justify-content: space-between;
+  gap: 12px;
+
+  strong {
+    color: #ec6da0;
+    font-size: 23px;
+    font-weight: 900;
+  }
+}
+
+.counting-label {
   color: #a05b7e;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.counting-label span {
-  font-size: 21px;
-}
-
-.count-display {
-  margin: 8px 0;
-  font-weight: 900;
-}
-
-.count-number {
-  color: #ec6da0;
-  font-size: 44px;
-}
-
-.count-divider {
-  font-size: 27px;
-  color: #d8dce5;
-  margin: 0 5px;
-}
-
-.count-total {
-  color: #a1a9b8;
-  font-size: 28px;
+  font-size: 13px;
+  font-weight: 750;
 }
 
 .progress-track {
   width: 100%;
-  height: 10px;
+  height: 11px;
+  overflow: hidden;
   border-radius: 20px;
   background: #fce7f1;
-  overflow: hidden;
 }
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #f9a8d4, #ec6da0);
   border-radius: inherit;
+  background: linear-gradient(90deg, #f9a8d4, #ec6da0);
   transition: width 0.35s ease;
-}
-
-.flower-progress {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.progress-flower {
-  width: 22px;
-  height: 22px;
-  font-size: 16px;
-  opacity: 0;
-}
-
-.progress-flower.target-flower {
-  opacity: 0.3;
-}
-
-.progress-flower.found {
-  opacity: 1;
-  transform: scale(1.15);
 }
 
 /* MEADOW */
 
-.meadow-container {
+.meadow {
   position: relative;
   width: 100%;
+  max-width: 1100px;
   height: clamp(420px, 55vw, 600px);
   max-height: 620px;
+  margin: 0 auto;
   overflow: hidden;
-  border-radius: 32px;
   isolation: isolate;
+  border-radius: 32px;
   background: linear-gradient(
     180deg,
     #bde8ff 0%,
-    #dff5ff 50%,
+    #dff5ff 48%,
     #d7f3c2 100%
   );
   box-shadow: 0 15px 40px #86a9c529;
 }
 
-/* SUN */
+/* SKY ELEMENTS */
 
 .sun {
   position: absolute;
   top: 35px;
   right: 55px;
+  z-index: 1;
   font-size: 70px;
   animation: sunGlow 4s ease-in-out infinite;
 }
 
-/* CLOUDS */
-
 .cloud {
   position: absolute;
+  z-index: 1;
   font-size: 65px;
   opacity: 0.85;
+  pointer-events: none;
   animation: cloudDrift 22s linear infinite alternate;
 }
 
@@ -272,11 +222,13 @@
 
 /* HILLS */
 
-.meadow-hill {
+.hill {
   position: absolute;
+  z-index: 1;
   width: 150%;
   left: -25%;
   border-radius: 50%;
+  pointer-events: none;
 }
 
 .hill-back {
@@ -297,8 +249,9 @@
 
 .grass {
   position: absolute;
-  font-size: 36px;
   z-index: 2;
+  font-size: 36px;
+  pointer-events: none;
   animation: grassSway 3s ease-in-out infinite;
 }
 
@@ -317,16 +270,6 @@
   bottom: 7%;
   right: 18%;
   animation-delay: -2s;
-}
-
-.grass-four {
-  bottom: 20%;
-  right: 7%;
-}
-
-.grass-five {
-  bottom: 3%;
-  left: 52%;
 }
 
 /* BUTTERFLIES */
@@ -352,30 +295,36 @@
 
 /* FLOWERS */
 
-.flower-button {
+.flower {
   position: absolute;
   z-index: 5;
-  transform: translate(-50%, -50%);
   width: 78px;
   height: 100px;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
+  padding: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding: 0;
-  transition: transform 0.2s;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease;
   -webkit-tap-highlight-color: transparent;
-}
 
-.flower-button:disabled {
-  cursor: default;
-}
+  &:disabled {
+    cursor: default;
+  }
 
-.flower-button:not(:disabled):hover {
-  transform: translate(-50%, -60%) scale(1.15);
+  &:not(:disabled):hover {
+    transform: translate(-50%, -60%) scale(1.15);
+  }
+
+  &:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+    border-radius: 15px;
+  }
 }
 
 .flower-emoji {
@@ -392,20 +341,24 @@
   left: 50%;
   width: 5px;
   height: 42px;
-  background: #39964c;
   border-radius: 10px;
+  background: #39964c;
   transform: translateX(-50%);
 }
 
-.flower-counted .flower-emoji {
-  filter: drop-shadow(0 0 12px #fff8b8);
+.flower.non-pink {
+  opacity: 0.95;
 }
 
-.flower-counted {
+.flower.counted {
   transform: translate(-50%, -50%) scale(1.08);
+
+  .flower-emoji {
+    filter: drop-shadow(0 0 12px #fff8b8);
+  }
 }
 
-.flower-bounce .flower-emoji {
+.flower-animation .flower-emoji {
   animation: flowerPop 0.65s ease;
 }
 
@@ -416,17 +369,17 @@
   z-index: 6;
   width: 25px;
   height: 25px;
+  display: grid;
+  place-items: center;
   border-radius: 50%;
   background: white;
   color: #22a565;
-  display: grid;
-  place-items: center;
   font-weight: 900;
   box-shadow: 0 3px 8px #00000020;
   animation: checkPop 0.3s ease;
 }
 
-.click-sparkles {
+.flower-sparkle {
   position: absolute;
   top: -20px;
   z-index: 7;
@@ -435,204 +388,266 @@
   animation: sparklePop 0.65s ease forwards;
 }
 
-/* AVENORA */
+/* AVENORA CHARACTER */
 
-.meadow-avenora {
+.avenora-character {
   position: absolute;
-  bottom: 8%;
   right: 3%;
+  bottom: 8%;
   z-index: 4;
   text-align: center;
   pointer-events: none;
+
+  > span {
+    display: block;
+    font-size: clamp(60px, 8vw, 90px);
+    filter: drop-shadow(0 6px 5px #00000015);
+    animation: characterFloat 3s ease-in-out infinite;
+  }
+
+  p {
+    margin: 5px 0 0;
+    padding: 8px 15px;
+    border-radius: 20px;
+    background: white;
+    color: #60824d;
+    font-size: 12px;
+    font-weight: 800;
+    box-shadow: 0 4px 10px #00000010;
+  }
 }
 
-.avenora-body {
-  font-size: clamp(60px, 8vw, 90px);
-  filter: drop-shadow(0 6px 5px #00000015);
-}
-
-.avenora-message {
-  background: white;
-  padding: 8px 15px;
-  border-radius: 20px;
-  color: #60824d;
-  font-size: 13px;
-  font-weight: 800;
-  box-shadow: 0 4px 10px #00000010;
-}
-
-.avenora-happy .avenora-body {
-  animation: celebrationBounce 0.6s infinite alternate;
-}
-
-/* COMPLETION */
+/* COMPLETION OVERLAY */
 
 .completion-overlay {
   position: absolute;
   inset: 0;
   z-index: 20;
+  padding: 20px;
   display: grid;
   place-items: center;
-  padding: 20px;
-  background: #ffffff55;
-  backdrop-filter: blur(5px);
+  overflow-y: auto;
+  background: #ffffff70;
+  backdrop-filter: blur(6px);
+  animation: fadeIn 0.35s ease;
 }
 
 .completion-card {
-  width: min(100%, 390px);
+  width: min(100%, 410px);
+  padding: 28px;
+  border: 1px solid #fff1f5;
+  border-radius: 28px;
   background: white;
-  padding: 30px;
   text-align: center;
-  border-radius: 30px;
   box-shadow: 0 20px 60px #00000020;
-  transform: scale(0.9);
-  opacity: 0;
+  animation: celebrationCard 0.5s ease both;
 }
 
-.completion-card.celebrate {
-  animation: celebrationCard 0.5s forwards;
-}
-
-.celebration-stars {
-  font-size: 32px;
+.completion-confetti {
+  margin-bottom: 12px;
+  font-size: 23px;
   animation: sparkle 1.5s infinite;
 }
 
-.celebration-character {
-  font-size: 75px;
+.completion-icon {
+  margin-bottom: 8px;
+  font-size: 65px;
+}
+
+.completion-eyebrow {
+  color: #89a37e;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.7px;
 }
 
 .completion-card h2 {
-  margin: 8px 0;
-  font-size: 32px;
+  margin: 10px 0;
   color: #ec6da0;
+  font-family: Georgia, serif;
+  font-size: 34px;
 }
 
-.completion-card p {
+.completion-message {
+  margin: 10px 0;
   color: #64748b;
+  font-size: 13px;
+  line-height: 1.7;
 }
 
-.completed-count {
-  background: #fff0f7;
-  padding: 12px;
-  border-radius: 15px;
-  color: #bd6790;
+.completion-score {
+  margin-top: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  color: #668b68;
+  font-size: 21px;
+
+  span {
+    font-size: 23px;
+  }
+}
+
+/* COMPLETION BUTTONS */
+
+.completion-actions {
+  width: 100%;
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.completion-actions button {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: none;
+  border-radius: 13px;
+  font: inherit;
+  font-size: 13px;
   font-weight: 800;
-}
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 
-.reward-stars {
-  margin: 15px;
-  font-size: 35px;
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &:focus-visible {
+    outline: 3px solid #e6b5ca;
+    outline-offset: 3px;
+  }
 }
 
 .restart-button {
-  width: 100%;
-  border: 0;
-  border-radius: 16px;
-  padding: 14px;
-  color: white;
   background: linear-gradient(135deg, #f59ac7, #e879a9);
-  font-weight: 800;
-  font-size: 16px;
-  cursor: pointer;
+  color: white;
+  box-shadow: 0 5px 13px #e879a933;
+}
+
+.adventures-button {
+  border: 1px solid #f0dfc3 !important;
+  background: #fff5e5;
+  color: #82633d;
 }
 
 /* FOOTER */
 
 .game-footer {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 18px 4px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 15px;
-  padding: 18px 4px;
+
+  p {
+    margin: 0;
+    color: #8190a5;
+    font-size: 13px;
+  }
 }
 
-.footer-tip {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.footer-tip span {
-  font-size: 22px;
-}
-
-.footer-tip p {
-  margin: 0;
-  color: #8190a5;
-  font-size: 13px;
-}
-
-.restart-small {
-  border: 1px solid #e4e9f0;
-  background: white;
+.footer-restart-button {
   padding: 10px 17px;
+  border: 1px solid #e4e9f0;
   border-radius: 14px;
-  cursor: pointer;
+  background: white;
   color: #64748b;
-  font-weight: 700;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: 0.2s ease;
+
+  &:hover {
+    background: #f8fafc;
+    transform: translateY(-2px);
+  }
 }
 
 /* EXIT MODAL */
 
-.modal-backdrop {
+.exit-modal {
   position: fixed;
   inset: 0;
   z-index: 100;
+  padding: 20px;
   display: grid;
   place-items: center;
-  padding: 20px;
   background: #1e293b80;
   backdrop-filter: blur(5px);
 }
 
-.exit-modal {
+.exit-modal-card {
   width: min(100%, 420px);
   padding: 30px;
-  background: white;
   border-radius: 28px;
+  background: white;
   text-align: center;
   box-shadow: 0 20px 60px #00000025;
   animation: modalEnter 0.25s ease;
 }
 
-.exit-character {
+.exit-modal-icon {
   font-size: 65px;
 }
 
-.exit-modal h2 {
-  color: #334155;
+.exit-modal-card h2 {
   margin: 10px 0;
+  color: #334155;
+  font-family: Georgia, serif;
+  font-size: 25px;
 }
 
-.exit-modal p {
+.exit-modal-card p {
   color: #94a3b8;
-  line-height: 1.6;
+  font-size: 13px;
+  line-height: 1.7;
 }
 
-.modal-actions {
+.exit-modal-actions {
+  margin-top: 23px;
   display: flex;
-  gap: 12px;
-  margin-top: 25px;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.modal-actions button {
-  flex: 1;
+.exit-modal-actions button {
+  min-height: 46px;
   border: 0;
   border-radius: 14px;
-  padding: 13px;
-  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
   font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &:focus-visible {
+    outline: 3px solid #e6b5ca;
+    outline-offset: 3px;
+  }
 }
 
-.stay-button {
+.cancel-exit-button {
   background: #e8f7e8;
   color: #538a53;
 }
 
-.leave-button {
-  background: #fce8ef;
-  color: #c66b8f;
+.confirm-exit-button {
+  background: #789b79;
+  color: white;
 }
 
 /* ANIMATIONS */
@@ -750,17 +765,12 @@
   }
 }
 
-@keyframes celebrationBounce {
-  from {
-    transform: translateY(0) rotate(-5deg);
-  }
-
-  to {
-    transform: translateY(-25px) rotate(5deg);
-  }
-}
-
 @keyframes celebrationCard {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+
   to {
     transform: scale(1);
     opacity: 1;
@@ -791,17 +801,41 @@
   }
 }
 
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 /* RESPONSIVE */
 
 @media (max-width: 700px) {
-
   .game-page {
     padding: 14px;
   }
 
   .game-header {
     gap: 10px;
-    margin-bottom: 15px;
+    margin-bottom: 18px;
+  }
+
+  .exit-button {
+    min-height: 42px;
+    padding: 0 10px;
+    gap: 5px;
+    border-radius: 13px;
+
+    span:first-child {
+      font-size: 19px;
+    }
+  }
+
+  .exit-button-label {
+    font-size: 10px;
   }
 
   .game-title h1 {
@@ -812,55 +846,41 @@
     font-size: 11px;
   }
 
-  .title-icon {
-    font-size: 27px;
-  }
-
-  .exit-button {
-    width: 42px;
-    height: 42px;
-  }
-
   .level-badge {
-    font-size: 12px;
     padding: 9px 12px;
+    font-size: 10px;
   }
 
-  .instruction-card {
+  .instruction-section {
     padding: 16px;
     gap: 12px;
     border-radius: 20px;
   }
 
-  .instruction-character {
-    width: 62px;
-    height: 62px;
-    border-radius: 18px;
+  .instruction-icon {
+    width: 55px;
+    height: 55px;
+    font-size: 29px;
   }
 
-  .avenora-character {
-    font-size: 42px;
+  .instruction-section h2 {
+    font-size: 18px;
   }
 
-  .instruction-text h2 {
-    font-size: 19px;
-  }
-
-  .instruction-text p {
+  .instruction-section p {
     font-size: 12px;
-    line-height: 1.5;
   }
 
   .counting-panel {
-    padding: 14px;
+    padding: 14px 17px;
   }
 
-  .meadow-container {
+  .meadow {
     height: 520px;
     border-radius: 22px;
   }
 
-  .flower-button {
+  .flower {
     width: 60px;
     height: 80px;
   }
@@ -875,20 +895,21 @@
   }
 
   .sun {
-    font-size: 52px;
+    top: 25px;
     right: 20px;
+    font-size: 52px;
   }
 
   .cloud {
     font-size: 48px;
   }
 
-  .meadow-avenora {
+  .avenora-character {
     right: 2%;
     bottom: 5%;
   }
 
-  .avenora-body {
+  .avenora-character > span {
     font-size: 65px;
   }
 
@@ -898,12 +919,48 @@
 }
 
 @media (max-width: 420px) {
-
-  .level-badge {
-    padding: 8px 10px;
+  .game-page {
+    padding: 11px;
   }
 
-  .flower-button {
+  .game-header {
+    gap: 7px;
+  }
+
+  .exit-button {
+    padding: 0 8px;
+  }
+
+  .exit-button-label {
+    font-size: 9px;
+  }
+
+  .game-title h1 {
+    font-size: 16px;
+  }
+
+  .game-title p {
+    font-size: 10px;
+  }
+
+  .level-badge {
+    padding: 8px 9px;
+    font-size: 9px;
+  }
+
+  .instruction-section h2 {
+    font-size: 16px;
+  }
+
+  .instruction-section p {
+    font-size: 11px;
+  }
+
+  .meadow {
+    height: 490px;
+  }
+
+  .flower {
     width: 50px;
   }
 
@@ -911,12 +968,34 @@
     font-size: 33px;
   }
 
-  .instruction-text h2 {
-    font-size: 17px;
+  .flower-stem {
+    top: 34px;
+    height: 30px;
   }
 
-  .modal-actions {
+  .completion-card {
+    padding: 23px 18px;
+  }
+
+  .completion-card h2 {
+    font-size: 29px;
+  }
+
+  .completion-icon {
+    font-size: 53px;
+  }
+
+  .completion-message {
+    font-size: 12px;
+  }
+
+  .game-footer {
+    align-items: flex-start;
     flex-direction: column;
+  }
+
+  .exit-modal-card {
+    padding: 25px 19px;
   }
 }
 

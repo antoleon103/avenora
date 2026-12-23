@@ -1,0 +1,336 @@
+
+<div class="story-page">
+
+  <header class="story-header">
+    <button class="back-button" type="button" (click)="askExit()">
+      <span>←</span>
+      <span>Back</span>
+    </button>
+
+    <div class="brand">
+      <span class="brand-icon">📖</span>
+      <span>Story Maker</span>
+    </div>
+
+    <div class="header-decoration">✨</div>
+  </header>
+
+  <main class="story-content">
+
+    <section class="welcome-section" *ngIf="!storyCreated">
+      <div class="welcome-icon">🌈</div>
+      <p class="eyebrow">YOUR IMAGINATION, YOUR STORY</p>
+      <h1>Let's create a little <span>magic!</span></h1>
+      <p class="welcome-description">
+        Make your own wonderful story. Choose your favourite things
+        and let the adventure begin!
+      </p>
+    </section>
+
+    <section class="progress-section" *ngIf="!storyCreated">
+      <div class="progress-top">
+        <span>Step {{ currentStep + 1 }} of 3</span>
+        <span>{{ progress }}% completed</span>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" [style.width.%]="progress"></div>
+      </div>
+
+      <div class="step-labels">
+        <span [class.active]="currentStep >= 0">Character</span>
+        <span [class.active]="currentStep >= 1">Setting</span>
+        <span [class.active]="currentStep >= 2">Adventure</span>
+      </div>
+    </section>
+
+    <!-- STEP 1: CHARACTER -->
+    <section class="choice-section" *ngIf="currentStep === 0 && !storyCreated">
+      <div class="section-heading">
+        <span class="heading-emoji">🐾</span>
+        <div>
+          <p class="section-kicker">THE HERO OF YOUR STORY</p>
+          <h2>Who will be the main character?</h2>
+          <p>Choose someone to begin the adventure.</p>
+        </div>
+      </div>
+
+      <div class="choice-grid">
+        <button
+          class="choice-card character-card"
+          type="button"
+          *ngFor="let character of characters"
+          [class.selected]="selectedCharacter?.id === character.id"
+          [attr.aria-pressed]="selectedCharacter?.id === character.id"
+          (click)="selectCharacter(character)"
+        >
+          <span class="choice-emoji">{{ character.emoji }}</span>
+          <span class="choice-name">{{ character.name }}</span>
+          <span class="choice-description">{{ character.description }}</span>
+          <span class="selected-mark" *ngIf="selectedCharacter?.id === character.id">✓</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 2: SETTING -->
+    <section class="choice-section" *ngIf="currentStep === 1 && !storyCreated">
+      <div class="section-heading">
+        <span class="heading-emoji">🌍</span>
+        <div>
+          <p class="section-kicker">WHERE WILL THE MAGIC HAPPEN?</p>
+          <h2>Choose your story world!</h2>
+          <p>Every great adventure needs a wonderful place.</p>
+        </div>
+      </div>
+
+      <div class="choice-grid">
+        <button
+          class="choice-card setting-card"
+          type="button"
+          *ngFor="let setting of settings"
+          [class.selected]="selectedSetting?.id === setting.id"
+          [attr.aria-pressed]="selectedSetting?.id === setting.id"
+          (click)="selectSetting(setting)"
+        >
+          <span class="choice-emoji">{{ setting.emoji }}</span>
+          <span class="choice-name">{{ setting.name }}</span>
+          <span class="choice-description">{{ setting.description }}</span>
+          <span class="selected-mark" *ngIf="selectedSetting?.id === setting.id">✓</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 3: ADVENTURE -->
+    <section class="choice-section" *ngIf="currentStep === 2 && !storyCreated">
+      <div class="section-heading">
+        <span class="heading-emoji">✨</span>
+        <div>
+          <p class="section-kicker">WHAT WILL HAPPEN NEXT?</p>
+          <h2>Choose an exciting adventure!</h2>
+          <p>Pick what your character will experience.</p>
+        </div>
+      </div>
+
+      <div class="choice-grid">
+        <button
+          class="choice-card adventure-card"
+          type="button"
+          *ngFor="let adventure of adventures"
+          [class.selected]="selectedAdventure?.id === adventure.id"
+          [attr.aria-pressed]="selectedAdventure?.id === adventure.id"
+          (click)="selectAdventure(adventure)"
+        >
+          <span class="choice-emoji">{{ adventure.emoji }}</span>
+          <span class="choice-name">{{ adventure.name }}</span>
+          <span class="choice-description">{{ adventure.description }}</span>
+          <span class="selected-mark" *ngIf="selectedAdventure?.id === adventure.id">✓</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP NAVIGATION -->
+    <section class="navigation-section" *ngIf="!storyCreated">
+      <button
+        class="previous-button"
+        type="button"
+        *ngIf="currentStep > 0"
+        (click)="previousStep()"
+      >
+        ← Previous
+      </button>
+
+      <span class="navigation-hint" *ngIf="!canContinue()">
+        Choose one option to continue
+      </span>
+
+      <button
+        class="next-button"
+        type="button"
+        [disabled]="!canContinue()"
+        (click)="nextStep()"
+      >
+        {{ currentStep === 2 ? 'Create My Story' : 'Continue' }}
+        <span>{{ currentStep === 2 ? '✨' : '→' }}</span>
+      </button>
+    </section>
+
+    <!-- CREATED STORY -->
+    <section class="created-story" *ngIf="storyCreated">
+      <div class="story-success">
+        <span>🎉</span>
+        <p>YOUR STORY IS READY!</p>
+      </div>
+
+      <div class="story-book">
+        <div class="book-cover">
+          <div class="cover-sparkle sparkle-one">✦</div>
+          <div class="cover-sparkle sparkle-two">✧</div>
+
+          <p class="cover-label">A LITTLE ADVENTURE CREATED BY YOU</p>
+          <h2>{{ storyTitle }}</h2>
+
+          <div class="cover-characters">
+            <span>{{ selectedCharacter?.emoji }}</span>
+            <span class="cover-plus">+</span>
+            <span>{{ selectedSetting?.emoji }}</span>
+            <span class="cover-plus">+</span>
+            <span>{{ selectedAdventure?.emoji }}</span>
+          </div>
+
+          <p class="cover-character-name">
+            Starring {{ selectedCharacter?.name }}
+          </p>
+        </div>
+
+        <div class="story-body">
+          <div class="story-opening">
+            <span class="story-opening-emoji">{{ selectedCharacter?.emoji }}</span>
+            <div>
+              <p class="story-world-label">A STORY IN</p>
+              <h3>{{ selectedSetting?.name }}</h3>
+            </div>
+          </div>
+
+          <!-- LUNA STORYTELLER -->
+          <section class="storyteller-panel" *ngIf="narrationSupported">
+            <div class="storyteller-info">
+              <div class="storyteller-avatar">👧🏻</div>
+
+              <div class="storyteller-details">
+                <span class="storyteller-label">YOUR STORYTELLER</span>
+                <h3>Luna</h3>
+                <p>A little voice for your big imagination ✨</p>
+              </div>
+            </div>
+
+            <div class="narration-status" *ngIf="narrationPlaying">
+              <span class="sound-wave">♫</span>
+              Reading paragraph {{ currentParagraphIndex + 1 }}
+              of {{ storyParagraphs.length }}
+            </div>
+
+            <div class="narration-status" *ngIf="narrationPaused">
+              Narration paused
+            </div>
+
+            <div
+              class="narration-status"
+              *ngIf="!narrationPlaying && !narrationPaused"
+            >
+              Ready to read your story?
+            </div>
+
+            <div class="narration-controls">
+              <button
+                class="listen-button"
+                type="button"
+                *ngIf="!narrationPlaying && !narrationPaused"
+                (click)="playStory()"
+              >
+                ▶ Listen to My Story
+              </button>
+
+              <button
+                class="listen-button"
+                type="button"
+                *ngIf="narrationPaused"
+                (click)="resumeStory()"
+              >
+                ▶ Resume
+              </button>
+
+              <button
+                class="pause-button"
+                type="button"
+                *ngIf="narrationPlaying"
+                (click)="pauseStory()"
+              >
+                Ⅱ Pause
+              </button>
+
+              <button
+                class="replay-button"
+                type="button"
+                (click)="replayStory()"
+              >
+                ↻ Replay
+              </button>
+
+              <button
+                class="stop-button"
+                type="button"
+                *ngIf="narrationPlaying || narrationPaused"
+                (click)="stopStory()"
+              >
+                ■ Stop
+              </button>
+            </div>
+          </section>
+
+          <p class="voice-unavailable" *ngIf="!narrationSupported">
+            Story narration is not supported in this browser.
+          </p>
+
+          <div class="story-paragraphs">
+            <p
+              *ngFor="let paragraph of storyParagraphs; let i = index"
+              [class.reading]="currentParagraphIndex === i"
+            >
+              <span class="paragraph-number">{{ i + 1 }}</span>
+              {{ paragraph }}
+            </p>
+          </div>
+
+          <div class="story-ending">
+            <span>💖</span>
+            <p>And that was the beginning of a wonderful adventure!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-actions">
+        <button class="restart-button" type="button" (click)="restartStory()">
+          <span>🔄</span>
+          Create Another Story
+        </button>
+
+        <button class="explore-button" type="button" (click)="goToExplore()">
+          Explore More Activities
+          <span>→</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="story-footer">
+    <span>🌟</span>
+    Every great story begins with imagination.
+    <span>🌟</span>
+  </footer>
+
+  <!-- EXIT CONFIRMATION -->
+  <div class="modal-backdrop" *ngIf="exitConfirmation">
+    <div
+      class="exit-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="exit-title"
+    >
+      <div class="modal-emoji">📚</div>
+      <p class="modal-kicker">WAIT A LITTLE!</p>
+      <h2 id="exit-title">Your story is waiting!</h2>
+      <p>Are you sure you want to leave? Your story progress will be lost.</p>
+
+      <div class="modal-actions">
+        <button class="stay-button" type="button" (click)="cancelExit()">
+          Keep Creating
+        </button>
+        <button class="leave-button" type="button" (click)="confirmExit()">
+          Leave Activity
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>

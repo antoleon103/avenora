@@ -1,6 +1,7 @@
 
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
+import { ActivityProgressService } from '../../core/services/activity-progress';
 
 type GameState = 'intro' | 'playing' | 'completed';
 type AgeGroup = '3-4' | '5-6' | '7-8';
@@ -59,7 +60,14 @@ export class WordDetective {
   // Exit confirmation modal
   showExitConfirmation = false;
 
-  constructor(private router: Router) {}
+  // Activity progress tracking
+  private startedAt = 0;
+  private completionSaved = false;
+
+  constructor(
+    private router: Router,
+    private activityProgressService: ActivityProgressService,
+  ) {}
 
   private mysteries: Mystery[] = [
     {
@@ -279,6 +287,9 @@ export class WordDetective {
     this.roundProgress = [];
     this.gameState = 'playing';
 
+    this.startedAt = Date.now();
+    this.completionSaved = false;
+
     this.resetRound();
   }
 
@@ -322,6 +333,7 @@ export class WordDetective {
 
     if (this.isLastRound) {
       this.gameState = 'completed';
+      this.saveActivityCompletion();
       return;
     }
 
@@ -397,6 +409,47 @@ export class WordDetective {
     ).length;
 
     this.stars = this.score;
+  }
+
+  // Save completed activity progress
+  private saveActivityCompletion(): void {
+    if (this.completionSaved) {
+      return;
+    }
+
+    const childId = Number(localStorage.getItem('avenora_active_child'));
+
+    if (!childId || !Number.isFinite(childId)) {
+      return;
+    }
+
+    const totalAttempts = this.roundProgress.reduce(
+      (total, round) => total + (round?.attempts ?? 0),
+      0,
+    );
+
+    const incorrectAttempts = Math.max(0, totalAttempts - this.score);
+
+    const timeSpentSeconds = this.startedAt
+      ? Math.max(0, Math.floor((Date.now() - this.startedAt) / 1000))
+      : 0;
+
+    const saved = this.activityProgressService.recordCompletion({
+      childId,
+      activityId: 'word-detective',
+      activityName: 'Word Detective',
+      category: 'Literacy',
+      score: this.completionPercentage,
+      totalQuestions: this.totalRounds,
+      correctAnswers: this.score,
+      incorrectAttempts,
+      attempts: totalAttempts,
+      timeSpentSeconds,
+    });
+
+    if (saved) {
+      this.completionSaved = true;
+    }
   }
 
   // Exit confirmation

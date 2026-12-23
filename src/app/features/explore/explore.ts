@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { Header } from '../../shared/components/header/header';
 
 type AgeGroup = '3-4' | '5-6' | '7-8';
 
@@ -48,7 +49,7 @@ interface LearningActivity {
 @Component({
   selector: 'app-explore',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, Header, RouterLink],
   templateUrl: './explore.html',
   styleUrl: './explore.scss',
 })
@@ -266,6 +267,8 @@ export class Explore {
       icon: '🧠',
       color: '#7DBB91',
       artClass: 'art-puzzle',
+      route: '/activity/pattern-puzzle',
+      available: true,
     },
     {
       id: 10,
@@ -278,7 +281,9 @@ export class Explore {
       level: 'Create',
       icon: '📖',
       color: '#A18AE0',
-      artClass: 'art-story',
+      artClass: 'art-story', 
+      route: '/activity/story-maker',
+      available: true,
     },
   ];
 

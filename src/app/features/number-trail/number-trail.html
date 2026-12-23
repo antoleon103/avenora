@@ -1,230 +1,174 @@
 
 <div class="game-page">
 
-  <!-- HEADER -->
+  <!-- Game header -->
   <header class="game-header">
-
-    <button class="exit-button" (click)="askExit()" aria-label="Exit game">
-      ←
+    <button
+      class="exit-button"
+      (click)="askExit()"
+      aria-label="Back to adventures">
+      <span>←</span>
+      <span class="exit-button-label">Back to Adventures</span>
     </button>
 
     <div class="game-title">
-      <span class="title-icon">🌿</span>
-
-      <div>
-        <h1>Number Trail</h1>
-        <p>Flower Meadow</p>
-      </div>
+      <h1>Number Trail</h1>
+      <p>Flower Meadow</p>
     </div>
 
-    <div class="level-badge">
-      🌟 Level 1
-    </div>
-
+    <div class="level-badge">LEVEL 1</div>
   </header>
 
-  <main class="game-content">
+  <!-- Game instruction -->
+  <section class="instruction-section">
+    <div class="instruction-icon">🌸</div>
+    <div>
+      <h2>Can you find all the pink flowers?</h2>
+      <p>Tap each pink flower to count it. Let's explore!</p>
+    </div>
+  </section>
 
-    <!-- INSTRUCTION -->
-    <section class="instruction-card">
+  <!-- Counting progress -->
+  <section class="counting-panel">
+    <div class="counting-info">
+      <span class="counting-label">Pink flowers found</span>
+      <strong>{{ countedFlowers }} / {{ totalPinkFlowers }}</strong>
+    </div>
 
-      <div class="instruction-character">
-        <span class="avenora-character">🐻</span>
-        <span class="character-sparkle">✨</span>
+    <div class="progress-track">
+      <div
+        class="progress-fill"
+        [style.width.%]="(countedFlowers / totalPinkFlowers) * 100">
+      </div>
+    </div>
+  </section>
+
+  <!-- Meadow game area -->
+  <section class="meadow">
+
+    <div class="sun">☀️</div>
+    <div class="cloud cloud-one">☁️</div>
+    <div class="cloud cloud-two">☁️</div>
+    <div class="butterfly butterfly-one">🦋</div>
+    <div class="butterfly butterfly-two">🦋</div>
+
+    <div class="hill hill-back"></div>
+    <div class="hill hill-front"></div>
+
+    <div class="grass grass-one">🌱</div>
+    <div class="grass grass-two">🌿</div>
+    <div class="grass grass-three">🌱</div>
+
+    <!-- Flowers -->
+    <button
+      *ngFor="let flower of flowers"
+      class="flower"
+      [class.counted]="flower.counted"
+      [class.flower-animation]="flower.animation"
+      [class.non-pink]="flower.color !== 'pink'"
+      [style.left.%]="flower.x"
+      [style.top.%]="flower.y"
+      [disabled]="flower.color !== 'pink' || flower.counted || completed"
+      (click)="countFlower(flower)"
+      [attr.aria-label]="flower.color + ' flower'">
+
+      <span class="flower-emoji">
+        {{
+          flower.color === 'pink' ? '🌸' :
+          flower.color === 'yellow' ? '🌼' :
+          flower.color === 'purple' ? '🪻' : '🌷'
+        }}
+      </span>
+
+      <span class="flower-stem"></span>
+
+      <span class="flower-check" *ngIf="flower.counted">✓</span>
+      <span class="flower-sparkle" *ngIf="flower.animation">✨</span>
+    </button>
+
+    <!-- Avenora character -->
+    <div class="avenora-character">
+      <span>🐻</span>
+      <p>Keep going!</p>
+    </div>
+
+  </section>
+
+  <!-- Footer controls -->
+  <footer class="game-footer">
+    <p>💡 Little tip: Look carefully around the meadow!</p>
+
+    <button
+      class="footer-restart-button"
+      (click)="restartGame()">
+      ↻ Restart Game
+    </button>
+  </footer>
+
+  <!-- Completion popup -->
+  <div class="completion-overlay" *ngIf="completed">
+    <div class="completion-card">
+
+      <div class="completion-confetti">✨ 🎉 🌸 ✨</div>
+      <div class="completion-icon">🏆</div>
+
+      <p class="completion-eyebrow">Amazing work!</p>
+
+      <h2 class="completion-message">You did it!</h2>
+
+      <p>You found all the pink flowers in the meadow!</p>
+
+      <div class="completion-score">
+        🌸 {{ countedFlowers }} / {{ totalPinkFlowers }} flowers found
       </div>
 
-      <div class="instruction-text">
+      <div class="completion-actions">
+        <button
+          class="restart-button"
+          (click)="restartGame()">
+          Play Again
+        </button>
 
-        <span class="instruction-label">LET'S PLAY!</span>
-
-        <h2>Can you find all the pink flowers? 🌸</h2>
-
-        <p>Tap every pink flower you can find in the meadow!</p>
-
+        <button
+          class="adventures-button"
+          (click)="goToAdventures()">
+          Explore More Adventures →
+        </button>
       </div>
 
-    </section>
+    </div>
+  </div>
 
-    <!-- COUNTER -->
-    <section class="counting-panel">
+  <!-- Exit confirmation popup -->
+  <div
+    class="exit-modal"
+    *ngIf="exitConfirmation && !completed">
 
-      <div class="counting-label">
-        <span>🌸</span>
-        Pink flowers found
-      </div>
+    <div class="exit-modal-card">
 
-      <div class="count-display">
-        <span class="count-number">{{ countedFlowers }}</span>
-        <span class="count-divider">/</span>
-        <span class="count-total">{{ totalPinkFlowers }}</span>
-      </div>
-
-      <div class="progress-track">
-
-        <div
-          class="progress-fill"
-          [style.width.%]="(countedFlowers / totalPinkFlowers) * 100">
-        </div>
-
-      </div>
-
-      <div class="flower-progress">
-
-        <span
-          *ngFor="let flower of flowers"
-          class="progress-flower"
-          [class.target-flower]="flower.color === 'pink'"
-          [class.found]="flower.color === 'pink' && flower.counted">
-          {{ flower.color === 'pink' ? '🌸' : '' }}
-        </span>
-
-      </div>
-
-    </section>
-
-    <!-- MEADOW -->
-    <section class="meadow-container">
-
-      <!-- SKY -->
-      <div class="sun">☀️</div>
-
-      <div class="cloud cloud-one">☁️</div>
-      <div class="cloud cloud-two">☁️</div>
-
-      <!-- HILLS -->
-      <div class="meadow-hill hill-back"></div>
-      <div class="meadow-hill hill-front"></div>
-
-      <!-- BUTTERFLIES -->
-      <div class="butterfly butterfly-one">🦋</div>
-      <div class="butterfly butterfly-two">🦋</div>
-
-      <!-- GRASS -->
-      <div class="grass grass-one">🌿</div>
-      <div class="grass grass-two">🌿</div>
-      <div class="grass grass-three">🌿</div>
-      <div class="grass grass-four">🌿</div>
-      <div class="grass grass-five">🌿</div>
-
-      <!-- FLOWERS -->
-      <button
-        *ngFor="let flower of flowers"
-        class="flower-button"
-        [class.flower-counted]="flower.counted"
-        [class.flower-bounce]="flower.animation"
-        [class.pink-flower]="flower.color === 'pink'"
-        [class.yellow-flower]="flower.color === 'yellow'"
-        [class.purple-flower]="flower.color === 'purple'"
-        [class.white-flower]="flower.color === 'white'"
-        [style.left.%]="flower.x"
-        [style.top.%]="flower.y"
-        [disabled]="flower.color !== 'pink' || flower.counted || completed"
-        [attr.aria-label]="flower.color === 'pink' ? 'Count pink flower' : 'Decorative flower'"
-        (click)="countFlower(flower)">
-
-        <span class="flower-emoji">
-
-          {{
-            flower.color === 'pink' ? '🌸' :
-            flower.color === 'yellow' ? '🌼' :
-            flower.color === 'purple' ? '🌺' : '🌷'
-          }}
-
-        </span>
-
-        <span class="flower-stem"></span>
-
-        <span *ngIf="flower.counted" class="flower-check">
-          ✓
-        </span>
-
-        <span *ngIf="flower.animation" class="click-sparkles">
-          ✨
-        </span>
-
-      </button>
-
-      <!-- AVENORA -->
-      <div class="meadow-avenora" [class.avenora-happy]="completed">
-
-        <div class="avenora-body">🐻</div>
-
-        <div class="avenora-message">
-          {{ completed ? 'Amazing! 🎉' : 'You can do it!' }}
-        </div>
-
-      </div>
-
-      <!-- COMPLETION -->
-      <div class="completion-overlay" *ngIf="completed">
-
-        <div class="completion-card" [class.celebrate]="celebration">
-
-          <div class="celebration-stars">⭐ ✨ ⭐</div>
-
-          <div class="celebration-character">🐻</div>
-
-          <h2>Yaaay! 🎉</h2>
-
-          <p>You found all the pink flowers!</p>
-
-          <div class="completed-count">
-            🌸 {{ countedFlowers }} out of {{ totalPinkFlowers }}
-          </div>
-
-          <div class="reward-stars">⭐⭐⭐</div>
-
-          <button class="restart-button" (click)="restartGame()">
-            Play Again ↻
-          </button>
-
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="game-footer">
-
-      <div class="footer-tip">
-        <span>💡</span>
-        <p>Look carefully! Only count the pink flowers.</p>
-      </div>
-
-      <button class="restart-small" (click)="restartGame()">
-        ↻ Restart
-      </button>
-
-    </footer>
-
-  </main>
-
-  <!-- EXIT CONFIRMATION -->
-  <div class="modal-backdrop" *ngIf="exitConfirmation">
-
-    <div class="exit-modal">
-
-      <div class="exit-character">🐻</div>
+      <div class="exit-modal-icon">🌼</div>
 
       <h2>Leaving the meadow?</h2>
 
-      <p>Your flowers are waiting for you. Are you sure you want to leave?</p>
+      <p>
+        Your progress will be lost. Are you sure you want to leave?
+      </p>
 
-      <div class="modal-actions">
-
-        <button class="stay-button" (click)="cancelExit()">
-          Stay and Play
+      <div class="exit-modal-actions">
+        <button
+          class="cancel-exit-button"
+          (click)="cancelExit()">
+          Keep Playing
         </button>
 
-        <button class="leave-button" (click)="confirmExit()">
-          Leave Game
+        <button
+          class="confirm-exit-button"
+          (click)="confirmExit()">
+          Yes, Exit
         </button>
-
       </div>
 
     </div>
-
   </div>
 
 </div>

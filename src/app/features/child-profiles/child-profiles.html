@@ -1,0 +1,223 @@
+
+<div class="profiles-page">
+  <header class="page-header">
+    <div>
+      <a routerLink="/parent-dashboard" class="back-link">
+        ← Back to dashboard
+      </a>
+      <span class="eyebrow">YOUR FAMILY SPACE</span>
+      <h1>Little learners, big adventures.</h1>
+      <p>Create and personalize a learning profile for each child.</p>
+    </div>
+
+    <a routerLink="/" class="brand">
+      <span class="brand-icon">✦</span>
+      Avenora
+    </a>
+  </header>
+
+  <section class="intro-card">
+    <div class="intro-copy">
+      <span class="eyebrow">A WORLD OF THEIR OWN</span>
+      <h2>Every child has a unique way to shine.</h2>
+      <p>
+        Create individual profiles so each little learner can
+        explore activities at their own pace.
+      </p>
+      <button class="primary-button" (click)="openAddForm()">
+        <span>＋</span> Add a child
+      </button>
+    </div>
+
+    <div class="intro-art" aria-hidden="true">
+      <div class="art-sun"></div>
+      <div class="art-star star-one">✦</div>
+      <div class="art-star star-two">✧</div>
+      <div class="art-cloud"></div>
+      <div class="art-hill"></div>
+      <div class="art-book">📚</div>
+    </div>
+  </section>
+
+  <section class="profiles-section">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">YOUR LITTLE LEARNERS</span>
+        <h2>Child profiles</h2>
+      </div>
+      <span class="profile-count">
+        {{ profiles.length }} {{ profiles.length === 1 ? 'profile' : 'profiles' }}
+      </span>
+    </div>
+
+    @if (profiles.length > 0) {
+      <div class="profiles-grid">
+        @for (profile of profiles; track profile.id) {
+          <article
+            class="profile-card"
+            [class.selected]="selectedProfileId === profile.id"
+          >
+            @if (selectedProfileId === profile.id) {
+              <span class="selected-label">ACTIVE PROFILE</span>
+            }
+
+            <div class="profile-avatar">{{ profile.avatar }}</div>
+
+            <h3>{{ profile.name }}</h3>
+            <p>{{ profile.age }} years old</p>
+
+            <div class="profile-actions">
+              <button
+                class="select-button"
+                [class.active]="selectedProfileId === profile.id"
+                (click)="selectProfile(profile)"
+              >
+                {{ selectedProfileId === profile.id ? 'Selected ✓' : 'Select profile' }}
+              </button>
+
+              <button
+                class="icon-button"
+                title="Edit profile"
+                aria-label="Edit profile"
+                (click)="openEditForm(profile)"
+              >
+                ✎
+              </button>
+
+              <button
+                class="icon-button delete"
+                title="Delete profile"
+                aria-label="Delete profile"
+                (click)="deleteProfile(profile)"
+              >
+                ×
+              </button>
+            </div>
+          </article>
+        }
+      </div>
+    } @else {
+      <div class="empty-state">
+        <div class="empty-icon">🌱</div>
+        <h3>Your family's adventure starts here!</h3>
+        <p>You haven't created any child profiles yet.</p>
+        <button class="primary-button" (click)="openAddForm()">
+          Create the first profile →
+        </button>
+      </div>
+    }
+  </section>
+
+  @if (selectedProfile) {
+    <section class="active-profile-note">
+      <span class="note-icon">✦</span>
+      <div>
+        <strong>{{ selectedProfile.name }} is your active learner.</strong>
+        <p>Future learning progress will be associated with this profile.</p>
+      </div>
+    </section>
+  }
+
+  @if (showForm) {
+    <div class="modal-backdrop" (click)="cancelForm()">
+      <section
+        class="profile-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+        (click)="$event.stopPropagation()"
+      >
+        <button
+          class="close-button"
+          type="button"
+          aria-label="Close"
+          (click)="cancelForm()"
+        >
+          ×
+        </button>
+
+        <span class="eyebrow">
+          {{ isEditing ? 'UPDATE PROFILE' : 'NEW LITTLE LEARNER' }}
+        </span>
+
+        <h2 id="modal-title">
+          {{ isEditing ? 'Edit child profile' : 'Let's create a profile!' }}
+        </h2>
+
+        <p class="modal-description">
+          A few little details to get their adventure started.
+        </p>
+
+        <form (ngSubmit)="saveProfile()">
+          <div class="form-group">
+            <label for="childName">Child's name</label>
+            <input
+              id="childName"
+              name="childName"
+              [(ngModel)]="childName"
+              placeholder="Enter your child's name"
+              maxlength="40"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="childAge">Age</label>
+            <select
+              id="childAge"
+              name="childAge"
+              [(ngModel)]="childAge"
+              required
+            >
+              <option [ngValue]="null" disabled>Select age</option>
+              @for (age of [3, 4, 5, 6, 7, 8]; track age) {
+                <option [ngValue]="age">{{ age }} years old</option>
+              }
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Choose an avatar</label>
+            <div class="avatar-options">
+              @for (avatar of avatars; track avatar) {
+                <button
+                  type="button"
+                  class="avatar-option"
+                  [class.chosen]="selectedAvatar === avatar"
+                  (click)="selectedAvatar = avatar"
+                  [attr.aria-label]="'Choose avatar ' + avatar"
+                  [attr.aria-pressed]="selectedAvatar === avatar"
+                >
+                  {{ avatar }}
+                </button>
+              }
+            </div>
+          </div>
+
+          @if (errorMessage) {
+            <div class="error-message">{{ errorMessage }}</div>
+          }
+
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="cancel-button"
+              (click)="cancelForm()"
+            >
+              Cancel
+            </button>
+
+            <button type="submit" class="primary-button">
+              {{ isEditing ? 'Save changes' : 'Create profile' }}
+              →
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+  }
+
+  <footer class="page-footer">
+    Made with care for little learners. ✦
+  </footer>
+</div>

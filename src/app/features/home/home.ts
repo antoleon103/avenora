@@ -1,3 +1,4 @@
+
 import {
   AfterViewInit,
   Component,
@@ -11,6 +12,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 @Component({
   selector: 'app-home',
+  standalone: true,
   imports: [Header, RouterLink],
   templateUrl: './home.html',
   styleUrl: './home.scss',
@@ -23,7 +25,6 @@ export class Home implements AfterViewInit, OnDestroy {
   ngAfterViewInit(): void {
     gsap.registerPlugin(ScrollTrigger);
 
-    // Respect users who prefer reduced motion.
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches;
@@ -33,11 +34,30 @@ export class Home implements AfterViewInit, OnDestroy {
     }
 
     this.animationContext = gsap.context(() => {
-      // Section headings reveal as they enter the viewport.
-      gsap.from('.section-heading', {
+      // Hero entrance
+      gsap.from('.hero-content > *', {
+        y: 25,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.12,
+        ease: 'power3.out',
+      });
+
+      gsap.from('.hero-world', {
+        y: 35,
+        opacity: 0,
+        scale: 0.94,
+        duration: 1.1,
+        delay: 0.2,
+        ease: 'power3.out',
+      });
+
+      // Learning section heading
+      gsap.from('.section-heading > *', {
         y: 35,
         opacity: 0,
         duration: 0.8,
+        stagger: 0.12,
         ease: 'power3.out',
         scrollTrigger: {
           trigger: '.section-heading',
@@ -46,13 +66,14 @@ export class Home implements AfterViewInit, OnDestroy {
         },
       });
 
-      // Learning cards appear with a gentle stagger.
+      // Cards reveal one after another
       gsap.from('.journey-card', {
-        y: 45,
+        y: 55,
         opacity: 0,
+        rotateX: 8,
         scale: 0.96,
-        duration: 0.7,
-        stagger: 0.12,
+        duration: 0.85,
+        stagger: 0.14,
         ease: 'power3.out',
         scrollTrigger: {
           trigger: '.journey-grid',
@@ -61,18 +82,55 @@ export class Home implements AfterViewInit, OnDestroy {
         },
       });
 
-      // Parent section elements reveal in sequence.
-      gsap.from('.parent-art, .parent-content', {
-        y: 40,
+      // Parent section
+      gsap.from('.parent-art', {
+        x: -45,
         opacity: 0,
-        duration: 0.8,
-        stagger: 0.18,
+        duration: 1,
         ease: 'power3.out',
         scrollTrigger: {
           trigger: '.parent-section',
-          start: 'top 80%',
+          start: 'top 78%',
           once: true,
         },
+      });
+
+      gsap.from('.parent-content > *', {
+        x: 35,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.13,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.parent-section',
+          start: 'top 78%',
+          once: true,
+        },
+      });
+
+      // Closing section
+      gsap.from('.closing-section > *', {
+        y: 35,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.13,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.closing-section',
+          start: 'top 85%',
+          once: true,
+        },
+      });
+
+      // Gentle decorative movement
+      gsap.to('.sparkle', {
+        y: -12,
+        rotation: 18,
+        duration: 2.5,
+        stagger: 0.3,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
       });
     }, this.host.nativeElement);
   }

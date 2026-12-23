@@ -1,5 +1,7 @@
+
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
+import { ActivityProgressService } from '../../core/services/activity-progress';
 
 interface GardenPicture {
   id: string;
@@ -17,12 +19,18 @@ interface GardenPicture {
   styleUrl: './color-garden.scss',
 })
 export class ColorGarden {
-  constructor(private router: Router) {}
+  constructor(
+    private router: Router,
+    private progressService: ActivityProgressService,
+  ) {}
 
   isGameStarted = false;
   selectedPictureId = '';
   selectedColor = '#F6A6B8';
   showReference = false;
+
+  private startedAt = 0;
+  private completionSaved = false;
 
   readonly colors = [
     { name: 'Rose', value: '#F6A6B8' },
@@ -188,6 +196,29 @@ export class ColorGarden {
     }).length;
   }
 
+  get totalGardenRegions(): number {
+    return this.pictures.reduce(
+      (total, picture) => total + picture.regions.length,
+      0,
+    );
+  }
+
+  get totalCompletedRegions(): number {
+    return this.pictures.reduce((total, picture) => {
+      const completed = this.pictureCompleted[picture.id] ?? {};
+
+      return total + picture.regions.filter(
+        (region) => completed[region],
+      ).length;
+    }, 0);
+  }
+
+  get overallProgress(): number {
+    return Math.round(
+      (this.totalCompletedRegions / this.totalGardenRegions) * 100,
+    );
+  }
+
   get compliment(): string {
     return 'You are a little artist! Your picture looks beautiful.';
   }
@@ -195,6 +226,8 @@ export class ColorGarden {
   startGame(): void {
     this.isGameStarted = true;
     this.selectedPictureId = '';
+    this.startedAt = Date.now();
+    this.completionSaved = false;
   }
 
   selectPicture(pictureId: string): void {
@@ -217,7 +250,9 @@ export class ColorGarden {
   }
 
   fillRegion(region: string): void {
-    if (this.showReference || !this.selectedPictureId) return;
+    if (this.showReference || !this.selectedPictureId) {
+      return;
+    }
 
     if (!this.pictureColors[this.selectedPictureId]) {
       this.pictureColors[this.selectedPictureId] = {};
@@ -229,6 +264,8 @@ export class ColorGarden {
 
     this.pictureColors[this.selectedPictureId][region] = this.selectedColor;
     this.pictureCompleted[this.selectedPictureId][region] = true;
+
+    this.checkGardenCompletion();
   }
 
   selectColor(color: string): void {
@@ -250,8 +287,62 @@ export class ColorGarden {
     return Object.values(completed).some(Boolean);
   }
 
+  private checkGardenCompletion(): void {
+    if (this.completedPictures !== this.pictures.length) {
+      return;
+    }
+
+    this.saveCompletion();
+  }
+
+  private saveCompletion(): void {
+    if (this.completionSaved) {
+      return;
+    }
+
+    const activeChildId = localStorage.getItem('avenora_active_child');
+
+    if (!activeChildId) {
+      console.warn('No active child selected. Progress was not saved.');
+      return;
+    }
+
+    const childId = Number(activeChildId);
+
+    if (!Number.isFinite(childId)) {
+      console.warn('Invalid active child ID. Progress was not saved.');
+      return;
+    }
+
+    const totalRegions = this.totalGardenRegions;
+
+    const saved = this.progressService.recordCompletion({
+      childId,
+      activityId: 'color-garden',
+      activityName: 'Color Garden',
+      category: 'Drawing & Coloring',
+      score: 100,
+      totalQuestions: totalRegions,
+      correctAnswers: totalRegions,
+      incorrectAttempts: 0,
+      attempts: totalRegions,
+      timeSpentSeconds: Math.max(
+        0,
+        Math.round((Date.now() - this.startedAt) / 1000),
+      ),
+    });
+
+    this.completionSaved = saved;
+
+    if (!saved) {
+      console.warn('Unable to save Color Garden progress.');
+    }
+  }
+
   resetPicture(): void {
-    if (!this.selectedPictureId) return;
+    if (!this.selectedPictureId) {
+      return;
+    }
 
     this.showReference = false;
     this.pictureColors[this.selectedPictureId] = {};

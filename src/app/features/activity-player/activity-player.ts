@@ -1,6 +1,8 @@
+
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
+import { ActivityProgressService } from '../../core/services/activity-progress';
 
 @Component({
   selector: 'app-activity-player',
@@ -23,6 +25,10 @@ export class ActivityPlayer {
   feedback: 'correct' | 'incorrect' | null = null;
   completed = false;
   correctAnswers = 0;
+  incorrectAttempts = 0;
+
+  private readonly startedAt = Date.now();
+  private completionSaved = false;
 
   get currentQuestion() {
     return this.questions[this.currentQuestionIndex];
@@ -31,6 +37,11 @@ export class ActivityPlayer {
   get progressPercentage(): number {
     return (this.currentQuestionIndex / this.questions.length) * 100;
   }
+
+  constructor(
+    private router: Router,
+    private progressService: ActivityProgressService,
+  ) {}
 
   selectAnswer(answer: number): void {
     if (this.feedback === 'correct' || this.completed) {
@@ -44,6 +55,7 @@ export class ActivityPlayer {
       this.correctAnswers++;
     } else {
       this.feedback = 'incorrect';
+      this.incorrectAttempts++;
     }
   }
 
@@ -59,6 +71,7 @@ export class ActivityPlayer {
 
     if (this.currentQuestionIndex === this.questions.length - 1) {
       this.completed = true;
+      this.saveCompletion();
       return;
     }
 
@@ -67,17 +80,63 @@ export class ActivityPlayer {
     this.feedback = null;
   }
 
+  private saveCompletion(): void {
+    if (this.completionSaved) {
+      return;
+    }
+
+    const activeChildId = localStorage.getItem('avenora_active_child');
+
+    if (!activeChildId) {
+      console.warn('No active child selected. Progress was not saved.');
+      return;
+    }
+
+    const childId = Number(activeChildId);
+
+    if (!Number.isFinite(childId)) {
+      console.warn('Invalid active child ID. Progress was not saved.');
+      return;
+    }
+
+    const totalQuestions = this.questions.length;
+
+    const saved = this.progressService.recordCompletion({
+      childId,
+      activityId: 'count-the-stars',
+      activityName: 'Count the Stars',
+      category: 'Numbers',
+      score: Math.round(
+        (this.correctAnswers / totalQuestions) * 100,
+      ),
+      totalQuestions,
+      correctAnswers: this.correctAnswers,
+      incorrectAttempts: this.incorrectAttempts,
+      attempts: this.correctAnswers + this.incorrectAttempts,
+      timeSpentSeconds: Math.max(
+        0,
+        Math.round((Date.now() - this.startedAt) / 1000),
+      ),
+    });
+
+    this.completionSaved = saved;
+
+    if (!saved) {
+      console.warn('Unable to save activity progress.');
+    }
+  }
+
   restartActivity(): void {
     this.currentQuestionIndex = 0;
     this.selectedAnswer = null;
     this.feedback = null;
     this.completed = false;
     this.correctAnswers = 0;
+    this.incorrectAttempts = 0;
+    this.completionSaved = false;
   }
 
   backToExplore(): void {
     this.router.navigate(['/explore']);
   }
-
-  constructor(private router: Router) {}
 }

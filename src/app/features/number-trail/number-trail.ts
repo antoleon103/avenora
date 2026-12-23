@@ -1,7 +1,8 @@
 
-import { Component } from '@angular/core';
+import { Component, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { ActivityProgressService } from '../../core/services/activity-progress';
 
 interface Flower {
   id: number;
@@ -19,7 +20,7 @@ interface Flower {
   templateUrl: './number-trail.html',
   styleUrl: './number-trail.scss'
 })
-export class NumberTrail  {
+export class NumberTrail implements OnDestroy {
 
   flowers: Flower[] = [
     { id: 1, x: 12, y: 23, color: 'pink', counted: false, animation: false },
@@ -43,9 +44,16 @@ export class NumberTrail  {
   celebration = false;
   exitConfirmation = false;
 
+  // Activity progress tracking
+  private startedAt = Date.now();
+  private completionSaved = false;
+
   private animationTimers: ReturnType<typeof setTimeout>[] = [];
 
-  constructor(private router: Router) {}
+  constructor(
+    private router: Router,
+    private activityProgressService: ActivityProgressService
+  ) {}
 
   countFlower(flower: Flower): void {
     if (
@@ -58,7 +66,6 @@ export class NumberTrail  {
 
     flower.counted = true;
     flower.animation = true;
-
     this.countedFlowers++;
 
     const timer = setTimeout(() => {
@@ -67,20 +74,53 @@ export class NumberTrail  {
 
     this.animationTimers.push(timer);
 
+    // Show completion popup after the final pink flower.
     if (this.countedFlowers === this.totalPinkFlowers) {
       this.completed = true;
+      this.celebration = true;
+      this.exitConfirmation = false;
 
-      const celebrationTimer = setTimeout(() => {
-        this.celebration = true;
-      }, 350);
+      this.saveActivityCompletion();
+    }
+  }
 
-      this.animationTimers.push(celebrationTimer);
+  // Save completed activity progress
+  private saveActivityCompletion(): void {
+    if (this.completionSaved) {
+      return;
+    }
+
+    const childId = Number(localStorage.getItem('avenora_active_child'));
+
+    if (!childId || !Number.isFinite(childId)) {
+      return;
+    }
+
+    const timeSpentSeconds = Math.max(
+      0,
+      Math.floor((Date.now() - this.startedAt) / 1000)
+    );
+
+    const saved = this.activityProgressService.recordCompletion({
+      childId,
+      activityId: 'number-trail',
+      activityName: 'Number Trail - Flower Meadow',
+      category: 'Numbers',
+      score: 100,
+      totalQuestions: this.totalPinkFlowers,
+      correctAnswers: this.countedFlowers,
+      incorrectAttempts: 0,
+      attempts: this.totalPinkFlowers,
+      timeSpentSeconds
+    });
+
+    if (saved) {
+      this.completionSaved = true;
     }
   }
 
   restartGame(): void {
-    this.animationTimers.forEach(timer => clearTimeout(timer));
-    this.animationTimers = [];
+    this.clearAnimationTimers();
 
     this.flowers.forEach(flower => {
       flower.counted = false;
@@ -91,9 +131,18 @@ export class NumberTrail  {
     this.completed = false;
     this.celebration = false;
     this.exitConfirmation = false;
+
+    // Start a fresh attempt
+    this.startedAt = Date.now();
+    this.completionSaved = false;
   }
 
   askExit(): void {
+    // Do not show the exit popup after the game is completed.
+    if (this.completed) {
+      return;
+    }
+
     this.exitConfirmation = true;
   }
 
@@ -103,6 +152,20 @@ export class NumberTrail  {
 
   confirmExit(): void {
     this.exitConfirmation = false;
-    this.router.navigate(['/explore']);
+    this.goToAdventures();
+  }
+
+  goToAdventures(): void {
+    this.clearAnimationTimers();
+    this.router.navigate(['/activity/number-trail']);
+  }
+
+  private clearAnimationTimers(): void {
+    this.animationTimers.forEach(timer => clearTimeout(timer));
+    this.animationTimers = [];
+  }
+
+  ngOnDestroy(): void {
+    this.clearAnimationTimers();
   }
 }
