@@ -2,6 +2,7 @@
 import { Component, OnDestroy, NgZone } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { ActivityProgressService } from '../../core/services/activity-progress';
 
 type StoryStep = 0 | 1 | 2 | 3;
 
@@ -27,6 +28,10 @@ export class StoryMaker implements OnDestroy {
   selectedCharacter: StoryChoice | null = null;
   selectedSetting: StoryChoice | null = null;
   selectedAdventure: StoryChoice | null = null;
+
+  // Progress tracking
+  private startedAt = Date.now();
+  private completionSaved = false;
 
   // Luna narration state
   narrationSupported =
@@ -158,7 +163,8 @@ export class StoryMaker implements OnDestroy {
 
   constructor(
     private router: Router,
-    private ngZone: NgZone
+    private ngZone: NgZone,
+    private activityProgress: ActivityProgressService
   ) {}
 
   get progress(): number {
@@ -270,8 +276,37 @@ export class StoryMaker implements OnDestroy {
     }
 
     this.stopStory();
+
     this.storyCreated = true;
     this.currentStep = 3;
+
+    this.saveProgress();
+  }
+
+  // Save completed activity progress
+  private saveProgress(): void {
+    if (this.completionSaved) return;
+
+    const childId = Number(localStorage.getItem('avenora_active_child'));
+
+    if (!childId) return;
+
+    const saved = this.activityProgress.recordCompletion({
+      childId,
+      activityId: 'story-maker',
+      activityName: 'Story Maker',
+      category: 'Stories & Listening',
+      score: 100,
+      totalQuestions: 3,
+      correctAnswers: 3,
+      incorrectAttempts: 0,
+      attempts: 3,
+      timeSpentSeconds: Math.floor((Date.now() - this.startedAt) / 1000)
+    });
+
+    if (saved) {
+      this.completionSaved = true;
+    }
   }
 
   // Select the best available English voice.
@@ -401,6 +436,9 @@ export class StoryMaker implements OnDestroy {
     this.selectedSetting = null;
     this.selectedAdventure = null;
     this.exitConfirmation = false;
+
+    this.startedAt = Date.now();
+    this.completionSaved = false;
   }
 
   askExit(): void {
