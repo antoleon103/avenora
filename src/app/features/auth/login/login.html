@@ -1,0 +1,129 @@
+
+<main class="login-page">
+  <a routerLink="/" class="brand">
+    <span class="brand-mark">a</span>
+    <span>avenora</span>
+  </a>
+
+  <section class="login-layout">
+    <div class="welcome-panel">
+      <div class="welcome-badge">
+        <span>✦</span> Welcome back to Avenora
+      </div>
+
+      <h1>
+        Every little<br />
+        <span>adventure</span><br />
+        continues here.
+      </h1>
+
+      <p>
+        Sign in to follow your little learner's journey,
+        discover their progress and explore new adventures together.
+      </p>
+
+      <div class="login-art">
+        <div class="art-sun"></div>
+        <div class="art-cloud cloud-one"></div>
+        <div class="art-cloud cloud-two"></div>
+        <div class="art-hill hill-one"></div>
+        <div class="art-hill hill-two"></div>
+
+        <div class="art-book">
+          <div class="art-page page-one"></div>
+          <div class="art-page page-two"></div>
+          <span>✦</span>
+        </div>
+
+        <div class="art-tile tile-one">A</div>
+        <div class="art-tile tile-two">B</div>
+        <div class="art-tile tile-three">3</div>
+      </div>
+
+      <div class="welcome-note">
+        <span>♡</span> Little minds. Big possibilities.
+      </div>
+    </div>
+
+    <div class="login-card">
+      <div class="form-heading">
+        <span class="eyebrow">YOUR FAMILY'S JOURNEY</span>
+        <h2>Welcome back!</h2>
+        <p>We're happy to see you again.</p>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+          />
+
+          @if (f.email.touched && f.email.invalid) {
+            <small class="field-error">Please enter a valid email address.</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <div class="password-heading">
+            <label for="password">Password</label>
+            <a routerLink="/forgot-password">Forgot password?</a>
+          </div>
+
+          <div class="password-field">
+            <input
+              id="password"
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+            />
+
+            <button
+              type="button"
+              class="password-toggle"
+              (click)="showPassword = !showPassword"
+            >
+              {{ showPassword ? 'Hide' : 'Show' }}
+            </button>
+          </div>
+
+          @if (f.password.touched && f.password.invalid) {
+            <small class="field-error">Please enter your password.</small>
+          }
+        </div>
+
+        <label class="remember-row">
+          <input type="checkbox" formControlName="rememberMe" />
+          <span>Remember me</span>
+        </label>
+
+        @if (errorMessage) {
+          <p class="login-error">{{ errorMessage }}</p>
+        }
+
+        <button type="submit" class="submit-button">
+          Sign in <span>→</span>
+        </button>
+      </form>
+
+      <div class="signup-prompt">
+        Don't have an account?
+        <a routerLink="/register">Create an account</a>
+      </div>
+
+      <div class="secure-note">
+        <span>♧</span>
+        Your family's information stays safe with us.
+      </div>
+    </div>
+  </section>
+
+  <footer class="login-footer">
+    Made with <span>♥</span> for little learners everywhere.
+  </footer>
+</main>

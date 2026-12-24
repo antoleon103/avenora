@@ -1,0 +1,174 @@
+
+<div class="game-page">
+
+  <!-- Game header -->
+  <header class="game-header">
+    <button
+      class="exit-button"
+      (click)="askExit()"
+      aria-label="Back to adventures">
+      <span>←</span>
+      <span class="exit-button-label">Back to Adventures</span>
+    </button>
+
+    <div class="game-title">
+      <h1>Number Trail</h1>
+      <p>Flower Meadow</p>
+    </div>
+
+    <div class="level-badge">LEVEL 1</div>
+  </header>
+
+  <!-- Game instruction -->
+  <section class="instruction-section">
+    <div class="instruction-icon">🌸</div>
+    <div>
+      <h2>Can you find all the pink flowers?</h2>
+      <p>Tap each pink flower to count it. Let's explore!</p>
+    </div>
+  </section>
+
+  <!-- Counting progress -->
+  <section class="counting-panel">
+    <div class="counting-info">
+      <span class="counting-label">Pink flowers found</span>
+      <strong>{{ countedFlowers }} / {{ totalPinkFlowers }}</strong>
+    </div>
+
+    <div class="progress-track">
+      <div
+        class="progress-fill"
+        [style.width.%]="(countedFlowers / totalPinkFlowers) * 100">
+      </div>
+    </div>
+  </section>
+
+  <!-- Meadow game area -->
+  <section class="meadow">
+
+    <div class="sun">☀️</div>
+    <div class="cloud cloud-one">☁️</div>
+    <div class="cloud cloud-two">☁️</div>
+    <div class="butterfly butterfly-one">🦋</div>
+    <div class="butterfly butterfly-two">🦋</div>
+
+    <div class="hill hill-back"></div>
+    <div class="hill hill-front"></div>
+
+    <div class="grass grass-one">🌱</div>
+    <div class="grass grass-two">🌿</div>
+    <div class="grass grass-three">🌱</div>
+
+    <!-- Flowers -->
+    <button
+      *ngFor="let flower of flowers"
+      class="flower"
+      [class.counted]="flower.counted"
+      [class.flower-animation]="flower.animation"
+      [class.non-pink]="flower.color !== 'pink'"
+      [style.left.%]="flower.x"
+      [style.top.%]="flower.y"
+      [disabled]="flower.color !== 'pink' || flower.counted || completed"
+      (click)="countFlower(flower)"
+      [attr.aria-label]="flower.color + ' flower'">
+
+      <span class="flower-emoji">
+        {{
+          flower.color === 'pink' ? '🌸' :
+          flower.color === 'yellow' ? '🌼' :
+          flower.color === 'purple' ? '🪻' : '🌷'
+        }}
+      </span>
+
+      <span class="flower-stem"></span>
+
+      <span class="flower-check" *ngIf="flower.counted">✓</span>
+      <span class="flower-sparkle" *ngIf="flower.animation">✨</span>
+    </button>
+
+    <!-- Avenora character -->
+    <div class="avenora-character">
+      <span>🐻</span>
+      <p>Keep going!</p>
+    </div>
+
+  </section>
+
+  <!-- Footer controls -->
+  <footer class="game-footer">
+    <p>💡 Little tip: Look carefully around the meadow!</p>
+
+    <button
+      class="footer-restart-button"
+      (click)="restartGame()">
+      ↻ Restart Game
+    </button>
+  </footer>
+
+  <!-- Completion popup -->
+  <div class="completion-overlay" *ngIf="completed">
+    <div class="completion-card">
+
+      <div class="completion-confetti">✨ 🎉 🌸 ✨</div>
+      <div class="completion-icon">🏆</div>
+
+      <p class="completion-eyebrow">Amazing work!</p>
+
+      <h2 class="completion-message">You did it!</h2>
+
+      <p>You found all the pink flowers in the meadow!</p>
+
+      <div class="completion-score">
+        🌸 {{ countedFlowers }} / {{ totalPinkFlowers }} flowers found
+      </div>
+
+      <div class="completion-actions">
+        <button
+          class="restart-button"
+          (click)="restartGame()">
+          Play Again
+        </button>
+
+        <button
+          class="adventures-button"
+          (click)="goToAdventures()">
+          Explore More Adventures →
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Exit confirmation popup -->
+  <div
+    class="exit-modal"
+    *ngIf="exitConfirmation && !completed">
+
+    <div class="exit-modal-card">
+
+      <div class="exit-modal-icon">🌼</div>
+
+      <h2>Leaving the meadow?</h2>
+
+      <p>
+        Your progress will be lost. Are you sure you want to leave?
+      </p>
+
+      <div class="exit-modal-actions">
+        <button
+          class="cancel-exit-button"
+          (click)="cancelExit()">
+          Keep Playing
+        </button>
+
+        <button
+          class="confirm-exit-button"
+          (click)="confirmExit()">
+          Yes, Exit
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,66 @@
+
+<header class="navbar">
+  <div class="navbar-container">
+
+    <a routerLink="/" class="brand" (click)="closeMenu()">
+      <span class="brand-icon">✦</span>
+      <span>Avenora</span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      (click)="menuOpen = !menuOpen"
+      [attr.aria-expanded]="menuOpen"
+      aria-label="Toggle navigation menu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="nav-links" [class.open]="menuOpen">
+
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="closeMenu()"
+      >
+        Home
+      </a>
+
+      <a
+        routerLink="/explore"
+        routerLinkActive="active"
+        (click)="closeMenu()"
+      >
+        Explore
+      </a>
+
+      <a
+        href="#about"
+        (click)="closeMenu()"
+      >
+        About
+      </a>
+
+      <a
+        href="#contact"
+        (click)="closeMenu()"
+      >
+        Contact
+      </a>
+
+      <button
+        class="parent-button"
+        type="button"
+        disabled
+        title="Parent accounts are coming soon"
+      >
+        Parent Login
+      </button>
+
+    </nav>
+  </div>
+</header>

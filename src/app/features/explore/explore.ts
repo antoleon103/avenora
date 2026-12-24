@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { Header } from '../../shared/components/header/header';
 
 type AgeGroup = '3-4' | '5-6' | '7-8';
 
@@ -48,7 +49,7 @@ interface LearningActivity {
 @Component({
   selector: 'app-explore',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, Header, RouterLink],
   templateUrl: './explore.html',
   styleUrl: './explore.scss',
 })
@@ -56,8 +57,8 @@ export class Explore {
   selectedAge: AgeGroup = '3-4';
   selectedCategory: CategoryId = 'all';
 
-  constructor(private router: Router) {}
-  
+  constructor(private router: Router) { }
+
   readonly ageGroups: AgeOption[] = [
     {
       value: '3-4',
@@ -221,12 +222,14 @@ export class Explore {
       icon: '🌷',
       color: '#E7B84F',
       artClass: 'art-garden',
-       route: '/activity/color-garden',
+      route: '/activity/color-garden',
       available: true,
     },
     {
       id: 7,
       title: 'Word Detective',
+      route: '/activity/word-detective',
+      available: true,
       description: 'Solve clues and discover new words.',
       categoryId: 'literacy',
       categoryName: 'Letters & Words',
@@ -249,6 +252,8 @@ export class Explore {
       icon: '🗺️',
       color: '#6C8FE6',
       artClass: 'art-trail',
+      route: '/activity/number-trail',
+      available: true,
     },
     {
       id: 9,
@@ -262,6 +267,8 @@ export class Explore {
       icon: '🧠',
       color: '#7DBB91',
       artClass: 'art-puzzle',
+      route: '/activity/pattern-puzzle',
+      available: true,
     },
     {
       id: 10,
@@ -274,7 +281,9 @@ export class Explore {
       level: 'Create',
       icon: '📖',
       color: '#A18AE0',
-      artClass: 'art-story',
+      artClass: 'art-story', 
+      route: '/activity/story-maker',
+      available: true,
     },
   ];
 
@@ -349,16 +358,16 @@ export class Explore {
    * Placeholder until the activity player route is implemented.
    */
   startActivity(activity: LearningActivity): void {
-  console.log('Play Now clicked:', activity.title);
-  console.log('Navigating to:', activity.route);
+    console.log('Play Now clicked:', activity.title);
+    console.log('Navigating to:', activity.route);
 
-  if (!activity.available || !activity.route) {
-    console.warn('Activity is not available yet.');
-    return;
+    if (!activity.available || !activity.route) {
+      console.warn('Activity is not available yet.');
+      return;
+    }
+
+    this.router.navigateByUrl(activity.route).then((success) => {
+      console.log('Navigation successful:', success);
+    });
   }
-
-  this.router.navigateByUrl(activity.route).then((success) => {
-    console.log('Navigation successful:', success);
-  });
-}
 }

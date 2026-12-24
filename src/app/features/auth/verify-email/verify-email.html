@@ -1,0 +1,92 @@
+
+<main class="verify-page">
+  <a routerLink="/" class="brand">
+    <span class="brand-mark">a</span>
+    <span>avenora</span>
+  </a>
+
+  <section class="verify-card">
+    @if (!verified) {
+      <div class="mail-illustration">
+        <div class="mail-circle">
+          <span>✉</span>
+        </div>
+        <span class="mail-spark spark-one">✦</span>
+        <span class="mail-spark spark-two">✧</span>
+        <span class="mail-spark spark-three">·</span>
+      </div>
+
+      <span class="eyebrow">ONE LITTLE STEP MORE</span>
+      <h1>Check your <span>inbox</span></h1>
+
+      <p class="description">
+        We've sent a verification code to
+        <strong>{{ email }}</strong>.
+        Enter the code below to verify your email.
+      </p>
+
+      <form (ngSubmit)="verifyCode()" #otpForm="ngForm">
+        <label for="otp">Your verification code</label>
+
+        <input
+          id="otp"
+          type="text"
+          name="otp"
+          [(ngModel)]="otp"
+          inputmode="numeric"
+          autocomplete="one-time-code"
+          maxlength="6"
+          placeholder="000000"
+          class="otp-input"
+        />
+
+        @if (errorMessage) {
+          <p class="message error-message">{{ errorMessage }}</p>
+        }
+
+        @if (successMessage) {
+          <p class="message success-message">{{ successMessage }}</p>
+        }
+
+        <button class="verify-button" type="submit">
+          Verify email <span>→</span>
+        </button>
+      </form>
+
+      <div class="resend-section">
+        Didn't receive the code?
+
+        @if (canResend) {
+          <button type="button" (click)="resendCode()">Resend code</button>
+        } @else {
+          <span>Resend in 00:{{ resendCountdown < 10 ? '0' : '' }}{{ resendCountdown }}</span>
+        }
+      </div>
+
+      <div class="demo-note">
+        <span>✦</span>
+        Demo code: <strong>123456</strong>
+      </div>
+    } @else {
+      <div class="success-illustration">
+        <span>✓</span>
+      </div>
+
+      <span class="eyebrow">ALL SET!</span>
+      <h1>You're <span>verified!</span></h1>
+
+      <p class="description">
+        Your email is verified. Your family's Avenora journey
+        is ready to begin!
+      </p>
+
+      <button class="verify-button" type="button" (click)="continueToLogin()">
+        Continue to sign in <span>→</span>
+      </button>
+    }
+  </section>
+
+  <footer class="verify-footer">
+    Made with <span>♥</span> for little learners everywhere.
+  </footer>
+</main>

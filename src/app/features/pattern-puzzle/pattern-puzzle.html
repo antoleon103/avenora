@@ -1,0 +1,318 @@
+
+<div class="pattern-page">
+
+  <!-- Header -->
+  <header class="pattern-header">
+    <button
+      class="back-button"
+      (click)="askExit()"
+      aria-label="Back to activities">
+      <span>←</span>
+      <span>Back to Activities</span>
+    </button>
+
+    <div class="header-brand">
+      <span>🧩</span>
+      <div>
+        <h1>Pattern Puzzle</h1>
+        <p>Discover what comes next!</p>
+      </div>
+    </div>
+
+    <div class="header-decoration">✨</div>
+  </header>
+
+  <!-- Difficulty selection -->
+  <section class="difficulty-screen" *ngIf="!selectedDifficulty">
+
+    <div class="welcome-icon">🧩</div>
+
+    <p class="eyebrow">READY, SET, THINK!</p>
+
+    <h2>Let's discover patterns!</h2>
+
+    <p class="welcome-description">
+      Look carefully, find what repeats, and choose what comes next.
+    </p>
+
+    <div class="difficulty-grid">
+
+      <button
+        class="difficulty-card"
+        *ngFor="let level of difficulties"
+        [class]="'difficulty-card ' + level.id"
+        (click)="startGame(level.id)">
+
+        <span class="difficulty-icon">{{ level.icon }}</span>
+
+        <span class="difficulty-name">{{ level.label }}</span>
+
+        <span class="difficulty-description">
+          {{ level.description }}
+        </span>
+
+        <span class="difficulty-action">Let's play →</span>
+      </button>
+
+    </div>
+
+    <div class="welcome-footer">
+      🌈 Every puzzle makes your brain stronger!
+    </div>
+
+  </section>
+
+  <!-- Main game -->
+  <main
+    class="game-content"
+    *ngIf="selectedDifficulty && !completed && currentQuestion">
+
+    <section class="game-topbar">
+
+      <div class="level-indicator">
+        <span>🌟</span>
+        {{ selectedDifficulty | titlecase }} Level
+      </div>
+
+      <div class="question-counter">
+        Question {{ currentQuestionIndex + 1 }} of {{ totalQuestions }}
+      </div>
+
+      <div class="score-indicator">
+        ⭐ {{ score }} points
+      </div>
+
+    </section>
+
+    <!-- Progress -->
+    <section class="game-progress">
+      <div class="progress-track">
+        <div
+          class="progress-fill"
+          [style.width.%]="progress">
+        </div>
+      </div>
+    </section>
+
+    <!-- Question card -->
+    <section class="puzzle-card">
+
+      <div class="puzzle-heading">
+        <span class="puzzle-icon">🔍</span>
+        <div>
+          <p class="eyebrow">LOOK CLOSELY</p>
+          <h2>What comes next?</h2>
+        </div>
+      </div>
+
+      <!-- Pattern sequence -->
+      <div class="sequence-area">
+
+        <div
+          class="sequence-item"
+          *ngFor="let item of currentQuestion.sequence; let i = index">
+
+          <span>{{ item }}</span>
+
+        </div>
+
+        <div class="sequence-item missing-item">
+          <span *ngIf="!answered">?</span>
+          <span *ngIf="answered">{{ currentQuestion.answer }}</span>
+        </div>
+
+      </div>
+
+      <!-- Hint -->
+      <div class="hint-area">
+
+        <button
+          class="hint-button"
+          (click)="toggleHint()">
+          💡 {{ showHint ? 'Hide Hint' : 'Need a Hint?' }}
+        </button>
+
+        <p class="hint-message" *ngIf="showHint">
+          {{ currentQuestion.hint }}
+        </p>
+
+      </div>
+
+      <!-- Answer options -->
+      <div class="answer-section">
+
+        <h3>Choose your answer</h3>
+
+        <div class="answer-grid">
+
+          <button
+            *ngFor="let option of currentQuestion.options"
+            class="answer-option"
+            [class.selected]="selectedAnswer === option"
+            [class.correct]="answered && option === currentQuestion.answer"
+            [class.wrong]="answered && selectedAnswer === option && !isCorrect"
+            [disabled]="answered"
+            (click)="selectAnswer(option)">
+
+            <span>{{ option }}</span>
+
+            <span
+              class="answer-indicator"
+              *ngIf="answered && option === currentQuestion.answer">
+              ✓
+            </span>
+
+            <span
+              class="answer-indicator"
+              *ngIf="answered && selectedAnswer === option && !isCorrect">
+              ✕
+            </span>
+
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- Feedback -->
+      <div
+        class="feedback-panel"
+        *ngIf="showFeedback"
+        [class.success]="isCorrect"
+        [class.error]="!isCorrect">
+
+        <span class="feedback-icon">
+          {{ isCorrect ? '🎉' : '💛' }}
+        </span>
+
+        <div>
+          <h3>
+            {{ isCorrect ? 'Amazing! That is correct!' : 'Good try! Keep learning!' }}
+          </h3>
+
+          <p>{{ currentQuestion.explanation }}</p>
+        </div>
+
+      </div>
+
+      <!-- Navigation -->
+      <div class="question-navigation">
+
+        <button
+          class="previous-button"
+          [disabled]="currentQuestionIndex === 0"
+          (click)="previousQuestion()">
+          ← Previous
+        </button>
+
+        <button
+          class="next-button"
+          [disabled]="!answered"
+          (click)="nextQuestion()">
+
+          {{ isLastQuestion ? 'Finish Puzzle 🏆' : 'Next Question →' }}
+
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- Streak -->
+    <div class="streak-message" *ngIf="streak >= 2">
+      🔥 {{ streak }} correct answers in a row! Keep going!
+    </div>
+
+  </main>
+
+  <!-- Completion -->
+  <section class="completion-overlay" *ngIf="completed">
+
+    <div class="completion-card">
+
+      <div class="completion-confetti">✨ 🎉 🌈 🧩 ✨</div>
+
+      <div class="completion-icon">🏆</div>
+
+      <p class="eyebrow">PUZZLE COMPLETED!</p>
+
+      <h2>You're a Pattern Star!</h2>
+
+      <p>
+        You completed the {{ selectedDifficulty }} challenge.
+        Your brain is growing stronger!
+      </p>
+
+      <div class="result-stats">
+
+        <div class="result-stat">
+          <strong>{{ score }}/{{ totalQuestions }}</strong>
+          <span>Correct answers</span>
+        </div>
+
+        <div class="result-stat">
+          <strong>{{ accuracy }}%</strong>
+          <span>Accuracy</span>
+        </div>
+
+        <div class="result-stat">
+          <strong>{{ bestStreak }}</strong>
+          <span>Best streak</span>
+        </div>
+
+      </div>
+
+      <div class="completion-actions">
+
+        <button
+          class="restart-button"
+          (click)="restartGame()">
+          ↻ Play Again
+        </button>
+
+        <button
+          class="explore-button"
+          (click)="goToExplore()">
+          Explore More Activities →
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Exit confirmation -->
+  <div
+    class="exit-overlay"
+    *ngIf="exitConfirmation && !completed">
+
+    <div class="exit-card">
+
+      <div class="exit-icon">🌻</div>
+
+      <h2>Leaving the puzzle?</h2>
+
+      <p>Your current game progress will be lost.</p>
+
+      <div class="exit-actions">
+
+        <button
+          class="cancel-button"
+          (click)="cancelExit()">
+          Keep Playing
+        </button>
+
+        <button
+          class="confirm-button"
+          (click)="confirmExit()">
+          Yes, Exit
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

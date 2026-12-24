@@ -1,0 +1,164 @@
+
+<main class="adventure-page">
+
+  <header class="page-header">
+    <button class="back-button" (click)="goBack()" aria-label="Back to activities">
+      <span>←</span>
+      <span>All activities</span>
+    </button>
+
+    <div class="header-brand">
+      <span class="brand-icon">🗺️</span>
+      <span>AVENORA <small>LEARNING WORLDS</small></span>
+    </div>
+
+    <div class="header-decoration">✦</div>
+  </header>
+
+  <section class="intro-section">
+    <div class="intro-copy">
+      <span class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        YOUR NEXT LITTLE ADVENTURE
+      </span>
+
+      <h1>Welcome to <span>Number Trail!</span></h1>
+
+      <p>
+        Every number tells a story. Explore magical places, discover little
+        surprises and make learning an adventure.
+      </p>
+
+      <div class="intro-highlights">
+        <span>✨ Play & discover</span>
+        <span>🧠 Learn through play</span>
+        <span>🌱 Grow at your pace</span>
+      </div>
+    </div>
+
+    <div class="hero-illustration" aria-hidden="true">
+      <div class="hero-sun"></div>
+      <div class="hero-cloud cloud-one">☁️</div>
+      <div class="hero-cloud cloud-two">☁️</div>
+      <div class="hero-hill hill-back"></div>
+      <div class="hero-hill hill-front"></div>
+      <div class="hero-map">🗺️</div>
+      <span class="hero-sparkle sparkle-one">✦</span>
+      <span class="hero-sparkle sparkle-two">✧</span>
+      <span class="hero-flower">🌼</span>
+    </div>
+  </section>
+
+  <section class="adventures-section">
+
+    <div class="section-heading">
+      <div>
+        <span class="section-eyebrow">CHOOSE YOUR WORLD</span>
+        <h2>Where shall we go today?</h2>
+        <p>Pick an adventure and let the exploring begin!</p>
+      </div>
+
+      <div class="adventure-count">
+        <span>4</span>
+        <small>magical worlds</small>
+      </div>
+    </div>
+
+    <div class="adventure-grid">
+
+      <article
+        *ngFor="let adventure of adventures"
+        class="adventure-card"
+        [class.featured-card]="adventure.featured"
+        [class.locked-card]="!adventure.available"
+        [ngClass]="'theme-' + adventure.theme"
+      >
+
+        <div class="card-art">
+          <span class="world-label">{{ adventure.world }}</span>
+
+          <span class="featured-label" *ngIf="adventure.featured">
+            ✨ START HERE
+          </span>
+
+          <span class="coming-label" *ngIf="!adventure.available">
+            COMING SOON
+          </span>
+
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+
+          <span class="main-emoji">{{ adventure.emoji }}</span>
+
+          <span class="art-decoration decoration-one">
+            {{ adventure.id === 1 ? '🌷' : adventure.id === 2 ? '🍃' : adventure.id === 3 ? '✨' : '🌙' }}
+          </span>
+
+          <span class="art-decoration decoration-two">
+            {{ adventure.id === 1 ? '🪻' : adventure.id === 2 ? '🌿' : adventure.id === 3 ? '🌸' : '☄️' }}
+          </span>
+
+          <div class="art-ground"></div>
+        </div>
+
+        <div class="card-content">
+
+          <div class="card-title-row">
+            <div>
+              <h3>{{ adventure.name }}</h3>
+              <span class="card-subtitle">{{ adventure.subtitle }}</span>
+            </div>
+
+            <span class="card-number">
+              0{{ adventure.id }}
+            </span>
+          </div>
+
+          <p class="card-description">
+            {{ adventure.description }}
+          </p>
+
+          <div class="card-details">
+            <span>👧 {{ adventure.age }}</span>
+            <span>⏱️ {{ adventure.duration }}</span>
+          </div>
+
+          <div class="learning-tag">
+            <span class="learning-dot"></span>
+            {{ adventure.skill }}
+          </div>
+
+          <button
+            class="adventure-button"
+            [class.disabled-button]="!adventure.available"
+            [disabled]="!adventure.available"
+            (click)="openAdventure(adventure)"
+          >
+            <span>{{ adventure.available ? 'Explore this world' : 'Adventure coming soon' }}</span>
+            <span class="button-arrow">{{ adventure.available ? '→' : '🔒' }}</span>
+          </button>
+
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="parent-note">
+    <div class="parent-note-icon">💛</div>
+    <div>
+      <h3>Little steps, big discoveries.</h3>
+      <p>
+        Each adventure is designed to help children build confidence
+        with numbers through playful exploration.
+      </p>
+    </div>
+    <span class="parent-note-sparkle">✦</span>
+  </section>
+
+  <footer class="page-footer">
+    <span>Made with love for little learners</span>
+    <span>✦ Avenora ✦</span>
+  </footer>
+
+</main>

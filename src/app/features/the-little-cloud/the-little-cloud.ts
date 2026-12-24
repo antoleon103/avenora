@@ -1,7 +1,7 @@
 
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { Router } from '@angular/router';
+import { RouterLink, Router } from '@angular/router';
+import { ActivityProgressService } from '../../core/services/activity-progress';
 
 @Component({
   selector: 'app-the-little-cloud',
@@ -13,9 +13,16 @@ import { Router } from '@angular/router';
 export class TheLittleCloud {
   isStoryStarted = false;
   currentScene = 0;
+  completed = false;
 
-  constructor(private router: Router) {}
-  
+  private startedAt = 0;
+  private completionSaved = false;
+
+  constructor(
+    private router: Router,
+    private progressService: ActivityProgressService,
+  ) {}
+
   scenes = [
     {
       chapter: 'CHAPTER ONE',
@@ -60,31 +67,89 @@ export class TheLittleCloud {
   startStory(): void {
     this.isStoryStarted = true;
     this.currentScene = 0;
+    this.completed = false;
+    this.completionSaved = false;
+    this.startedAt = Date.now();
   }
 
   nextScene(): void {
+    if (this.completed) {
+      return;
+    }
+
     if (this.currentScene < this.scenes.length - 1) {
       this.currentScene++;
+    } else {
+      this.completeStory();
+    }
+  }
+
+  private completeStory(): void {
+    if (this.completionSaved) {
+      return;
+    }
+
+    this.completed = true;
+
+    const activeChildId = localStorage.getItem('avenora_active_child');
+
+    if (!activeChildId) {
+      console.warn('No active child selected. Progress was not saved.');
+      return;
+    }
+
+    const childId = Number(activeChildId);
+
+    if (!Number.isFinite(childId)) {
+      console.warn('Invalid active child ID. Progress was not saved.');
+      return;
+    }
+
+    const totalScenes = this.scenes.length;
+
+    const saved = this.progressService.recordCompletion({
+      childId,
+      activityId: 'the-little-cloud',
+      activityName: 'The Little Cloud',
+      category: 'Stories & Listening',
+      score: 100,
+      totalQuestions: totalScenes,
+      correctAnswers: totalScenes,
+      incorrectAttempts: 0,
+      attempts: totalScenes,
+      timeSpentSeconds: Math.max(
+        0,
+        Math.round((Date.now() - this.startedAt) / 1000),
+      ),
+    });
+
+    this.completionSaved = saved;
+
+    if (!saved) {
+      console.warn('Unable to save The Little Cloud progress.');
     }
   }
 
   previousScene(): void {
-    if (this.currentScene > 0) {
+    if (this.currentScene > 0 && !this.completed) {
       this.currentScene--;
     }
   }
 
   restartStory(): void {
     this.currentScene = 0;
+    this.completed = false;
+    this.completionSaved = false;
+    this.startedAt = Date.now();
   }
 
   backToWelcome(): void {
     this.isStoryStarted = false;
     this.currentScene = 0;
+    this.completed = false;
   }
-  
-  goToExplore(): void {
-  this.router.navigate(['/explore']);
-}
 
+  goToExplore(): void {
+    this.router.navigate(['/explore']);
+  }
 }

@@ -1,0 +1,172 @@
+
+<app-header></app-header>
+
+<main class="contact-page">
+
+  <section class="contact-hero">
+    <div class="hero-content">
+      <span class="eyebrow">LET'S CONNECT</span>
+
+      <h1>
+        We'd love to
+        <span>hear from you.</span>
+      </h1>
+
+      <p>
+        Have a question, an idea or feedback about Avenora?
+        We're always happy to hear from families and curious minds.
+      </p>
+    </div>
+
+    <div class="hero-decoration" aria-hidden="true">
+      <div class="decor-circle"></div>
+      <span class="decor-star star-one">✦</span>
+      <span class="decor-star star-two">✧</span>
+      <span class="decor-heart">♡</span>
+      <div class="message-art">✉</div>
+    </div>
+  </section>
+
+  <section class="contact-content">
+
+    <div class="contact-intro">
+      <span class="section-label">GET IN TOUCH</span>
+      <h2>Let's start a conversation.</h2>
+      <p>
+        Send us a message using the form. We'd love to know
+        what's on your mind.
+      </p>
+
+      <div class="contact-points">
+        <div class="contact-point">
+          <span class="point-icon">💬</span>
+          <div>
+            <h3>Questions</h3>
+            <p>Need help understanding how Avenora works?</p>
+          </div>
+        </div>
+
+        <div class="contact-point">
+          <span class="point-icon">💡</span>
+          <div>
+            <h3>Ideas and feedback</h3>
+            <p>Have an idea that could make learning better?</p>
+          </div>
+        </div>
+
+        <div class="contact-point">
+          <span class="point-icon">🌱</span>
+          <div>
+            <h3>Something else</h3>
+            <p>We welcome your thoughts and suggestions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-card">
+
+      @if (!submitted) {
+        <form (ngSubmit)="onSubmit()" #contactForm="ngForm">
+
+          <div class="form-heading">
+            <h2>Send us a message</h2>
+            <p>All fields are required.</p>
+          </div>
+
+          <div class="form-group">
+            <label for="name">Your name</label>
+            <input
+              id="name"
+              type="text"
+              name="name"
+              [(ngModel)]="name"
+              placeholder="Enter your name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input
+              id="email"
+              type="email"
+              name="email"
+              [(ngModel)]="email"
+              placeholder="you@example.com"
+              required
+              email
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <select
+              id="subject"
+              name="subject"
+              [(ngModel)]="subject"
+              required
+            >
+              <option value="" disabled>Select a subject</option>
+              <option value="General question">General question</option>
+              <option value="Feedback">Feedback</option>
+              <option value="Technical support">Technical support</option>
+              <option value="Suggestion">Suggestion</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Your message</label>
+            <textarea
+              id="message"
+              name="message"
+              [(ngModel)]="message"
+              placeholder="Write your message here..."
+              rows="5"
+              required
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="submit-button"
+            [disabled]="contactForm.invalid"
+          >
+            Send message <span>→</span>
+          </button>
+
+          <p class="form-note">
+            Your message will be ready for submission once contact
+            services are connected.
+          </p>
+
+        </form>
+      } @else {
+        <div class="success-message">
+          <div class="success-icon">✓</div>
+          <h2>Thank you for reaching out!</h2>
+          <p>
+            Your message has been entered successfully in this demo.
+            Actual message delivery will be enabled when we connect
+            the backend.
+          </p>
+          <button type="button" class="submit-button" (click)="resetForm()">
+            Send another message
+          </button>
+        </div>
+      }
+
+    </div>
+
+  </section>
+
+  <section class="contact-bottom">
+    <span>✦</span>
+    <h2>Every great idea starts with a conversation.</h2>
+    <p>We're glad you're part of the Avenora journey.</p>
+  </section>
+
+</main>
+
+<app-footer></app-footer>

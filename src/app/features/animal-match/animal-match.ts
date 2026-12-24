@@ -7,6 +7,7 @@ import {
   ViewChild,
 } from '@angular/core';
 import { Router } from '@angular/router';
+import { ActivityProgressService } from '../../core/services/activity-progress';
 
 interface AnimalRound {
   name: string;
@@ -69,13 +70,21 @@ export class AnimalMatch {
   dragging = false;
   dragPosition = { x: 0, y: 0 };
 
+  incorrectAttempts = 0;
+
   private draggedAnimal: string | null = null;
   private activePointerId: number | null = null;
   private pointerStart = { x: 0, y: 0 };
   private pointerMoved = false;
   private wrongFeedbackTimer?: ReturnType<typeof setTimeout>;
 
-  constructor(private router: Router) {}
+  private startedAt = Date.now();
+  private completionSaved = false;
+
+  constructor(
+    private router: Router,
+    private progressService: ActivityProgressService,
+  ) {}
 
   get round(): AnimalRound {
     return this.rounds[this.currentRound];
@@ -207,6 +216,7 @@ export class AnimalMatch {
       return;
     }
 
+    this.incorrectAttempts++;
     this.wrongAttempt = true;
 
     if (this.wrongFeedbackTimer) {
@@ -219,7 +229,7 @@ export class AnimalMatch {
   }
 
   nextRound(): void {
-    if (!this.answered) {
+    if (!this.answered || this.finished) {
       return;
     }
 
@@ -230,6 +240,51 @@ export class AnimalMatch {
       this.wrongAttempt = false;
     } else {
       this.finished = true;
+      this.saveCompletion();
+    }
+  }
+
+  private saveCompletion(): void {
+    if (this.completionSaved) {
+      return;
+    }
+
+    const activeChildId = localStorage.getItem('avenora_active_child');
+
+    if (!activeChildId) {
+      console.warn('No active child selected. Progress was not saved.');
+      return;
+    }
+
+    const childId = Number(activeChildId);
+
+    if (!Number.isFinite(childId)) {
+      console.warn('Invalid active child ID. Progress was not saved.');
+      return;
+    }
+
+    const totalQuestions = this.rounds.length;
+
+    const saved = this.progressService.recordCompletion({
+      childId,
+      activityId: 'animal-match',
+      activityName: 'Animal Match',
+      category: 'Memory & Logic',
+      score: Math.round((this.score / totalQuestions) * 100),
+      totalQuestions,
+      correctAnswers: this.score,
+      incorrectAttempts: this.incorrectAttempts,
+      attempts: this.score + this.incorrectAttempts,
+      timeSpentSeconds: Math.max(
+        0,
+        Math.round((Date.now() - this.startedAt) / 1000),
+      ),
+    });
+
+    this.completionSaved = saved;
+
+    if (!saved) {
+      console.warn('Unable to save Animal Match progress.');
     }
   }
 
@@ -246,6 +301,11 @@ export class AnimalMatch {
     this.selectedAnimal = null;
     this.dragging = false;
     this.draggedAnimal = null;
+    this.activePointerId = null;
+
+    this.incorrectAttempts = 0;
+    this.startedAt = Date.now();
+    this.completionSaved = false;
   }
 
   backToExplore(): void {
